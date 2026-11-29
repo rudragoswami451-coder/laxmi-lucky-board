@@ -1,0 +1,12 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "A. Market",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Amar Duniya",
+  "start_url": "/",
+  "theme_color": "#800020",
+  "description": "A. Market and Amar Duniya live round and result app."
+}
