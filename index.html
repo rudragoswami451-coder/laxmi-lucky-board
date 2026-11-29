@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#800020">
     <title>Good Luck Laxmi & MaTka Market (Amar Duniya)</title>
     <link rel="manifest" href="./manifest.json">
+
     <!-- Firebase App & Database CDN Scripts -->
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
@@ -560,6 +561,8 @@
         .history-pill-bar { margin-top: 10px; background: #141226; border: 1px solid #475569; border-radius: 9px; padding: 8px 11px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
         .history-pill-bar:hover { border-color: #f5b041; }
         .amar-admin-2tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+        .amar-admin-4tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+        .amar-sunday-banner { background: linear-gradient(135deg, #7f1d1d, #991b1b, #450a0a); border: 2px solid #fbbf24; color: #fef08a; border-radius: 10px; padding: 10px 12px; margin: 8px 0; text-align: center; font-weight: 900; font-size: 0.92rem; box-shadow: 0 4px 14px rgba(0,0,0,0.45); }
 
         .live-chat-box { background: #110f24; border: 1px solid #6366f1; border-radius: 8px; padding: 8px; max-height: 170px; overflow-y: auto; margin: 8px 0; text-align: left; }
         .live-chat-msg-adm { background: #1e293b; color: #fde047; padding: 6px 9px; border-radius: 7px; margin-bottom: 6px; font-size: 0.8rem; }
@@ -861,6 +864,7 @@
             </button>
         </div>
 
+        <div id="amar-sunday-closed-banner" class="amar-sunday-banner hidden">🎉 Happy Day — Band hai Market (आज रविवार को अमर दुनिया बाजार बंद है)</div>
         <h4 style="color:#ffd166; margin:10px 0 6px 0; font-size:0.98rem;">🎲 Live Matka Markets (8 Markets)</h4>
         <div class="market-cards-grid" id="amar-markets-grid"></div>
 
@@ -1012,7 +1016,7 @@
     <div class="modal hidden" id="amar-bet-board-modal">
         <div class="modal-content" style="background:#131026; border-color:#5dade2;">
             <h3 id="amar-board-heading" style="color:#ffd166; margin-bottom:6px;">GAME BOARD</h3>
-            <p id="amar-board-lock-info" style="font-size:0.78rem; color:#7ef9ff; margin-bottom:8px;">बुकिंग नियम: समय से 1 मिनट पहले लॉक</p>
+            <p id="amar-board-lock-info" style="font-size:0.78rem; color:#7ef9ff; margin-bottom:8px;">बुकिंग नियम: समय से 10 मिनट पहले लॉक</p>
             <div id="amar-board-feedback" class="inline-feedback-banner hidden"></div>
 
             <div style="text-align:left;">
@@ -1050,26 +1054,26 @@
         </div>
     </div>
 
-    <!-- AMAR DUNIYA TWO-PAGE ADMIN PANEL -->
+    <!-- AMAR DUNIYA 4-BOX ADMIN CONTROL PANEL -->
     <div class="container hidden" id="amar-admin-section" style="background:#141124; border:2px solid #f59e0b;">
-        <h3 style="color:#fbbf24; text-align:center; margin-bottom:6px;">👑 AMAR duniya कंट्रोल पैनल</h3>
+        <h3 style="color:#fbbf24; text-align:center; margin-bottom:4px;">👑 AMAR duniya कंट्रोल पैनल</h3>
+        <div style="text-align:center; font-size:0.74rem; color:#7ef9ff; background:#10101c; border:1px dashed #38bdf8; border-radius:8px; padding:5px 8px; margin-bottom:8px;">
+            🌅 <b>दैनिक चक्र (सुबह 9:00 AM तक):</b> सभी बॉक्स की हिस्ट्री सुबह 9:00 बजे तक सुरक्षित रहेगी, नया दिन (9:00 AM) होते ही पुरानी हिस्ट्री अपने-आप हट जाएगी।
+        </div>
 
-        <h4 style="color:#ffd166; font-size:0.88rem; margin-bottom:6px;">🎯 मार्केट बॉक्स चुनें:</h4>
+        <h4 style="color:#ffd166; font-size:0.88rem; margin-bottom:6px;">🎯 मार्केट बॉक्स चुनें (हर खेल का अलग समय):</h4>
         <div class="market-box-selector-grid" id="amar-admin-market-boxes"></div>
 
-        <div class="amar-admin-2tabs">
-            <button type="button" class="btn" id="amar-adm-page-res-btn" style="margin:0; padding:10px; font-size:0.9rem; background:#f5b041; color:#000; font-weight:900;" onclick="switchAmarAdminSubPage('res')">🎯 1. रिजल्ट पेज</button>
-            <button type="button" class="btn" id="amar-adm-page-bids-btn" style="margin:0; padding:10px; font-size:0.9rem; background:#334155; color:#fff; font-weight:900;" onclick="switchAmarAdminSubPage('bids')">📊 2. दांव (Bids) पेज</button>
+        <div class="amar-admin-4tabs">
+            <button type="button" class="btn" id="amar-adm-page-res-btn" style="margin:0; padding:9px 4px; font-size:0.78rem; background:#f5b041; color:#000; font-weight:900;" onclick="switchAmarAdminSubPage('res')">🎯 1. रिजल्ट</button>
+            <button type="button" class="btn" id="amar-adm-page-bids-btn" style="margin:0; padding:9px 4px; font-size:0.78rem; background:#334155; color:#fff; font-weight:900;" onclick="switchAmarAdminSubPage('bids')">📊 2. दांव (Bids)</button>
+            <button type="button" class="btn" id="amar-adm-page-load-btn" style="margin:0; padding:9px 4px; font-size:0.78rem; background:#334155; color:#fff; font-weight:900;" onclick="switchAmarAdminSubPage('load')">⚡ 3. लोड</button>
+            <button type="button" class="btn" id="amar-adm-page-help-btn" style="margin:0; padding:9px 4px; font-size:0.78rem; background:#334155; color:#fff; font-weight:900;" onclick="switchAmarAdminSubPage('help')">🤖 4. हेल्प <span id="amar-help-badge-count" class="count-pill-badge hidden">0</span></button>
         </div>
 
         <div id="amar-selected-game-workspace"></div>
 
-        <div class="admin-input-group">
-            <h4 style="color:#ffd166; font-size:0.9rem; margin-bottom:6px;">📩 सहायता संदेश (यूज़र्स से)</h4>
-            <div id="amar-admin-help-inbox"></div>
-        </div>
-
-        <button type="button" class="btn" style="background:#4b5563; color:#fff;" onclick="closeAmarAdminPanel()">वापस Amar duniya पेज पर जाएं</button>
+        <button type="button" class="btn" style="background:#4b5563; color:#fff; margin-top:10px;" onclick="closeAmarAdminPanel()">वापस Amar duniya पेज पर जाएं</button>
     </div>
 
     <!-- SHUBH / DHAN LAXMI GAME BOARD MODAL -->
@@ -2122,6 +2126,54 @@
             return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
         }
 
+        // Amar Duniya cycle key: stays active until next day 9:00 AM IST, then automatically switches to new day
+        function getAmarCycleDateKey() {
+            let d = getIndiaNow();
+            if (d.getHours() < 9) {
+                d = new Date(d.getTime() - (24 * 3600000));
+            }
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function isAmarSundayNow() {
+            return getIndiaNow().getDay() === 0;
+        }
+
+        let lastAmar9AMResetKey = localStorage.getItem('gll_last_amar_9am_reset_key') || "";
+
+        function checkAndPerformAmar9AMReset() {
+            const cycleKey = getAmarCycleDateKey();
+            const resetTag = `${cycleKey}_9AM`;
+            if (lastAmar9AMResetKey === resetTag) return;
+
+            lastAmar9AMResetKey = resetTag;
+            localStorage.setItem('gll_last_amar_9am_reset_key', resetTag);
+
+            db.ref('amarActiveCycleDateKey').once('value').then(snap => {
+                const savedCycle = snap.val();
+                if (savedCycle && savedCycle !== cycleKey) {
+                    // Archive previous day's Amar Duniya history and clear for fresh day after 9:00 AM
+                    db.ref(`archives/${savedCycle}/amarMarketResults`).set(amarMarketResults || {});
+                    db.ref(`archives/${savedCycle}/amarBets`).set(amarBets || []);
+                    db.ref(`archives/${savedCycle}/amarHelpMessages`).set(amarHelpMessages || []);
+
+                    amarMarketResults = {};
+                    amarBets = (amarBets || []).filter(b => (b.amarCycleKey || b.dateKey) === cycleKey);
+                    amarHelpMessages = (amarHelpMessages || []).filter(m => m.amarCycleKey === cycleKey);
+
+                    db.ref('amarMarketResults').set({});
+                    db.ref('amarBets').set(amarBets);
+                    db.ref('amarHelpMessages').set(amarHelpMessages);
+                }
+                db.ref('amarActiveCycleDateKey').set(cycleKey);
+                renderAmarMarketsGrid();
+                if (!document.getElementById('amar-admin-section').classList.contains('hidden')) {
+                    renderAmarAdminBoxes();
+                    renderAmarAdminWorkspace(activeAmarAdminMarketId);
+                }
+            });
+        }
+
         function timeStrToMins(timeStr, allowPostMidnight = false) {
             if (!timeStr) return 0;
             let parts = timeStr.trim().split(' ');
@@ -2146,6 +2198,7 @@
         }
 
         function checkAndPerform1AMDailyReset() {
+            checkAndPerformAmar9AMReset();
             let now = getIndiaNow();
             let currentMins = now.getHours() * 60 + now.getMinutes();
             let oneAMMins = 60;
@@ -2164,10 +2217,8 @@
                     }
                     shubhSlotData = JSON.parse(JSON.stringify(defaultShubhSlots));
                     dhanSlotData = JSON.parse(JSON.stringify(defaultDhanSlots));
-                    amarMarketResults = {};
                     db.ref('shubhSlots').set(shubhSlotData);
                     db.ref('dhanSlots').set(dhanSlotData);
-                    db.ref('amarMarketResults').set({});
                     db.ref('activeDateKey').set(todayKey);
                     renderResults();
                     updateLiveSpotlightBanner();
@@ -2436,7 +2487,7 @@
 
             pairs.forEach(item => {
                 let betObj = {
-                    id: Date.now() + Math.random(), createdAt: Date.now(), dateKey: todayKey, user: activeUserPhone,
+                    id: Date.now() + Math.random(), createdAt: Date.now(), dateKey: todayKey, amarCycleKey: getAmarCycleDateKey(), user: activeUserPhone,
                     lottery: lName, lotteryType: currentType, gameMode: 'Jodi Digit', hindiKind: 'जोड़ी',
                     gameType: 'JODI', slotTime: slotStr, number: item.jodi, points: item.points,
                     mobileTime: mobileTimeStr, time: mobileTimeStr, paidOut: false
@@ -2457,11 +2508,12 @@
             let resObj = amarMarketResults[market.id] || {};
             if (resObj.forceState === "OPEN") return true;
             if (resObj.forceState === "CLOSED") return false;
+            if (isAmarSundayNow()) return false;
             let now = getIndiaNow();
             let cur = now.getHours() * 60 + now.getMinutes();
             let closeM = timeStrToMins(market.closeTime, true);
             let curAdjusted = (closeM > 1440 && cur < 360) ? cur + 1440 : cur;
-            return curAdjusted < (closeM - 1);
+            return curAdjusted < (closeM - 10);
         }
 
         function getAmarMarketState(market) {
@@ -2471,9 +2523,10 @@
             let closeM = timeStrToMins(market.closeTime, true);
             let curAdjusted = (closeM > 1440 && cur < 360) ? cur + 1440 : cur;
             let resObj = amarMarketResults[market.id] || {};
+            let isSunday = isAmarSundayNow() && resObj.forceState !== "OPEN";
             let openDeclared = Boolean(resObj.openDisplay) || (curAdjusted >= openM);
-            let lockedForOpen = curAdjusted >= (openM - 1);
-            let lockedForClose = curAdjusted >= (closeM - 1);
+            let lockedForOpen = isSunday || (curAdjusted >= (openM - 10));
+            let lockedForClose = isSunday || (curAdjusted >= (closeM - 10));
 
             if (resObj.forceState === "OPEN") {
                 lockedForOpen = false;
@@ -2484,15 +2537,19 @@
             }
 
             return {
-                curAdjusted, openM, closeM, openDeclared, lockedForOpen, lockedForClose,
-                jodiAllowed: (!lockedForOpen && !openDeclared)
+                curAdjusted, openM, closeM, isSunday, openDeclared, lockedForOpen, lockedForClose,
+                jodiAllowed: (!isSunday && !lockedForOpen && !openDeclared)
             };
         }
 
         function openAmarSpeakingAIModal() {
             clearInlineFeedback("ai-parchi-feedback");
             const sel = document.getElementById('ai-parchi-market-select');
-            sel.innerHTML = AMAR_MARKETS_CONFIG.map(m => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)} (${escapeHtml(m.openTime)} - ${escapeHtml(m.closeTime)})</option>`).join('');
+            sel.innerHTML = AMAR_MARKETS_CONFIG.map(m => {
+                const st = getAmarMarketState(m);
+                const tag = st.isSunday ? " [रविवार बंद]" : (st.lockedForClose ? " [LOCKED]" : (st.lockedForOpen ? " [OPEN 10m LOCK]" : " [OPEN]"));
+                return `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)} (${escapeHtml(m.openTime)} - ${escapeHtml(m.closeTime)})${tag}</option>`;
+            }).join('');
             document.getElementById('amar-speaking-ai-modal').classList.remove('hidden');
         }
 
@@ -2715,6 +2772,25 @@
             if (!draftWhiteParchi || !draftWhiteParchi.items.length) return;
             if (!activeUserPhone) { setInlineFeedback("ai-parchi-feedback", "पहले लॉगिन करें!", "error"); return; }
 
+            const targetMarket = AMAR_MARKETS_CONFIG.find(x => x.id === draftWhiteParchi.marketId);
+            if (!targetMarket) {
+                setInlineFeedback("ai-parchi-feedback", "⚠️ कृपया सही मार्केट चुनें!", "error");
+                return;
+            }
+            const mState = getAmarMarketState(targetMarket);
+            if (mState.isSunday) {
+                setInlineFeedback("ai-parchi-feedback", "🎉 Happy Day — Band hai Market (आज रविवार को बाजार बंद है)!", "error");
+                return;
+            }
+            for (let it of draftWhiteParchi.items) {
+                const mappedSess = it.kind === "JODI" ? "JODI" : (it.kind === "CLOSE" ? "CLOSE" : "OPEN");
+                const sessCheck = validateAmarSessionAllowed(targetMarket, mappedSess);
+                if (!sessCheck.ok) {
+                    setInlineFeedback("ai-parchi-feedback", sessCheck.msg, "error");
+                    return;
+                }
+            }
+
             const allValidPattis = getAllSystemValidPattis();
             for (let it of draftWhiteParchi.items) {
                 if (it.kind === "JODI" && !/^\d{2}$/.test(String(it.number))) {
@@ -2767,6 +2843,7 @@
                     id: Date.now() + Math.random(),
                     createdAt: Date.now(),
                     dateKey: todayKey,
+                    amarCycleKey: getAmarCycleDateKey(),
                     user: activeUserPhone,
                     marketId: draftWhiteParchi.marketId,
                     marketName: draftWhiteParchi.gameName,
@@ -2893,7 +2970,14 @@
         function sendAmarHelpToAdmin() {
             const msg = document.getElementById('amar-help-msg-input').value.trim();
             if (!msg) return;
-            amarHelpMessages.unshift({ id: Date.now(), user: activeUserPhone || "Guest", message: msg.slice(0, 500), time: getIndiaNow().toLocaleTimeString('en-IN') });
+            amarHelpMessages.unshift({
+                id: Date.now(),
+                amarCycleKey: getAmarCycleDateKey(),
+                user: activeUserPhone || "Guest",
+                message: msg.slice(0, 500),
+                reply: "",
+                time: getIndiaNow().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
+            });
             db.ref('amarHelpMessages').set(amarHelpMessages);
             document.getElementById('amar-help-msg-input').value = '';
             closeAmarHelpAIModal();
@@ -3042,17 +3126,30 @@
             if (!grid) return;
             grid.innerHTML = '';
 
+            const isSun = isAmarSundayNow();
+            const sunBanner = document.getElementById('amar-sunday-closed-banner');
+            if (sunBanner) {
+                if (isSun) sunBanner.classList.remove('hidden');
+                else sunBanner.classList.add('hidden');
+            }
+
             AMAR_MARKETS_CONFIG.forEach(m => {
                 let resObj = amarMarketResults[m.id] || {};
                 let state = getAmarMarketState(m);
                 let resBadgeHtml = formatCleanAmarCardResult(resObj);
                 let openFlag = isAmarMarketOpenNow(m);
 
-                let statusBadgeHtml = !openFlag
-                    ? `<span class="status-closed">Market Closed</span>`
-                    : (state.lockedForOpen
-                        ? `<span class="status-open">Locked / Live</span>`
-                        : `<span class="blinking-open-badge">OPEN • Market Open</span>`);
+                let statusBadgeHtml = state.isSunday
+                    ? `<span class="status-closed" style="background:#7f1d1d; color:#fde047; border:1px solid #f59e0b;">🎉 Happy Day — Band hai Market</span>`
+                    : (!openFlag
+                        ? `<span class="status-closed">Market Closed</span>`
+                        : (state.lockedForOpen
+                            ? `<span class="status-open">🔒 10m Box Lock / Live</span>`
+                            : `<span class="blinking-open-badge">OPEN • Market Open</span>`));
+
+                let btnText = state.isSunday
+                    ? '🎉 Band hai Market'
+                    : (openFlag ? '▶ Play Game' : '🎮 Closed Game');
 
                 grid.innerHTML += `
                     <div class="market-card">
@@ -3061,7 +3158,7 @@
                         <div class="market-card-res">${resBadgeHtml}</div>
                         <div class="market-card-status">${statusBadgeHtml}</div>
                         <button type="button" class="${openFlag ? 'btn-play-game' : 'btn-closed-game'}" ${openFlag ? `onclick="openAmarMarketModes('${escapeHtml(m.id)}')"` : 'disabled'}>
-                            ${openFlag ? '▶ Play Game' : '🎮 Closed Game'}
+                            ${btnText}
                         </button>
                     </div>
                 `;
@@ -3072,9 +3169,14 @@
             clearInlineFeedback("amar-mode-feedback");
             let m = AMAR_MARKETS_CONFIG.find(x => x.id === marketId);
             if (!m) return;
+            let state = getAmarMarketState(m);
+            if (state.isSunday) {
+                setInlineFeedback("main-inline-feedback", "🎉 Happy Day — Band hai Market (आज रविवार को बाजार बंद है)।", "error");
+                return;
+            }
             selectedAmarMarketId = marketId;
             document.getElementById('amar-selected-market-title').innerText = `🎲 ${m.name}`;
-            document.getElementById('amar-selected-market-timing').innerText = `Open: ${m.openTime} | Close: ${m.closeTime} (1 मिनट पहले लॉक)`;
+            document.getElementById('amar-selected-market-timing').innerText = `Open: ${m.openTime} | Close: ${m.closeTime} (10 मिनट पहले बॉक्स लॉक)`;
             document.getElementById('amar-market-modes-modal').classList.remove('hidden');
         }
 
@@ -3086,8 +3188,13 @@
             if (!m) return;
             let state = getAmarMarketState(m);
 
+            if (state.isSunday) {
+                setInlineFeedback("amar-mode-feedback", "🎉 Happy Day — Band hai Market (आज रविवार को बाजार बंद है)।", "error");
+                return;
+            }
+
             if (mode === 'Jodi Digit' && !state.jodiAllowed) {
-                setInlineFeedback("amar-mode-feedback", `⚠️ ${m.name} में जोड़ी (Jodi) बंद है (ओपन आ चुका है या 1 मिनट पहले लॉक है)।`, "error");
+                setInlineFeedback("amar-mode-feedback", `⚠️ ${m.name} में जोड़ी (Jodi) बंद है (ओपन आ चुका है या 10 मिनट पहले बॉक्स लॉक है)।`, "error");
                 return;
             }
 
@@ -3096,7 +3203,7 @@
             renderAmarTempBids();
 
             document.getElementById('amar-board-heading').innerText = `${m.name} - ${mode}`;
-            document.getElementById('amar-board-lock-info').innerText = `⏰ बुकिंग नियम: Open/Close समय से 1 मिनट पहले लॉक`;
+            document.getElementById('amar-board-lock-info').innerText = `⏰ बुकिंग नियम: Open/Close समय से 10 मिनट पहले बॉक्स लॉक`;
 
             const sessSel = document.getElementById('amar-session-select');
             sessSel.innerHTML = '';
@@ -3105,6 +3212,11 @@
             } else {
                 if (!state.lockedForOpen && !state.openDeclared) sessSel.innerHTML += `<option value="OPEN">OPEN</option>`;
                 if (!state.lockedForClose) sessSel.innerHTML += `<option value="CLOSE">CLOSE</option>`;
+            }
+
+            if (!sessSel.innerHTML) {
+                setInlineFeedback("amar-mode-feedback", `🔒 ${m.name} का समय से 10 मिनट पहले बॉक्स लॉक हो चुका है!`, "error");
+                return;
             }
 
             const gridBox = document.getElementById('amar-single-grid-box');
@@ -3150,9 +3262,10 @@
 
         function validateAmarSessionAllowed(m, sess) {
             let state = getAmarMarketState(m);
-            if (sess === "JODI" && !state.jodiAllowed) return { ok: false, msg: `⚠️ ${m.name} में जोड़ी बंद है!` };
-            if (sess === "OPEN" && (state.lockedForOpen || state.openDeclared)) return { ok: false, msg: `⚠️ ${m.name} की OPEN बुकिंग बंद/लॉक है!` };
-            if (sess === "CLOSE" && state.lockedForClose) return { ok: false, msg: `⚠️ ${m.name} की CLOSE बुकिंग समय से 1 मिनट पहले लॉक हो चुकी है!` };
+            if (state.isSunday) return { ok: false, msg: "🎉 Happy Day — Band hai Market!" };
+            if (sess === "JODI" && !state.jodiAllowed) return { ok: false, msg: `⚠️ ${m.name} में जोड़ी बंद है (ओपन या 10 मिनट पहले लॉक)!` };
+            if (sess === "OPEN" && (state.lockedForOpen || state.openDeclared)) return { ok: false, msg: `🔒 ${m.name} की OPEN बुकिंग समय से 10 मिनट पहले लॉक है!` };
+            if (sess === "CLOSE" && state.lockedForClose) return { ok: false, msg: `🔒 ${m.name} की CLOSE बुकिंग समय से 10 मिनट पहले लॉक हो चुकी है!` };
             return { ok: true };
         }
 
@@ -3191,7 +3304,7 @@
 
             batch.forEach(item => {
                 let betObj = {
-                    id: Date.now() + Math.random(), createdAt: Date.now(), dateKey: todayKey, user: activeUserPhone,
+                    id: Date.now() + Math.random(), createdAt: Date.now(), dateKey: todayKey, amarCycleKey: getAmarCycleDateKey(), user: activeUserPhone,
                     scope: "amar", marketId: m.id, marketName: m.name, lottery: m.name, gameMode: "Single Digit",
                     hindiKind: session === "CLOSE" ? "क्लोज" : "ओपन",
                     session: session, gameType: session, number: item.digit, points: item.points, time: nowTime, mobileTime: nowTime, paidOut: false
@@ -3272,7 +3385,7 @@
             amarTempAddedBids.forEach(b => {
                 let hKind = selectedAmarGameMode === 'Jodi Digit' ? 'जोड़ी' : (selectedAmarGameMode.includes('Pana') ? 'पत्ती' : (b.session === 'CLOSE' ? 'क्लोज' : 'ओपन'));
                 let betObj = {
-                    id: Date.now() + Math.random(), createdAt: Date.now(), dateKey: todayKey, user: activeUserPhone,
+                    id: Date.now() + Math.random(), createdAt: Date.now(), dateKey: todayKey, amarCycleKey: getAmarCycleDateKey(), user: activeUserPhone,
                     scope: "amar", marketId: m.id, marketName: m.name, lottery: m.name, gameMode: selectedAmarGameMode,
                     hindiKind: hKind,
                     session: b.session, gameType: b.session, number: b.number, points: b.points, time: nowTime, mobileTime: nowTime, paidOut: false
@@ -3291,11 +3404,11 @@
 
         function openAmarAdminPanel() {
             if (!isCurrentUserSuperAdmin()) return;
+            checkAndPerformAmar9AMReset();
             document.getElementById('amar-duniya-section').classList.add('hidden');
             document.getElementById('amar-admin-section').classList.remove('hidden');
             renderAmarAdminBoxes();
             switchAmarAdminSubPage(activeAmarAdminSubPage || 'res');
-            renderAmarAdminHelpInbox();
         }
 
         function closeAmarAdminPanel() {
@@ -3306,15 +3419,22 @@
 
         function switchAmarAdminSubPage(subPage) {
             activeAmarAdminSubPage = subPage;
-            const resBtn = document.getElementById('amar-adm-page-res-btn');
-            const bidsBtn = document.getElementById('amar-adm-page-bids-btn');
-            if (subPage === 'res') {
-                resBtn.style.background = '#f5b041'; resBtn.style.color = '#000';
-                bidsBtn.style.background = '#334155'; bidsBtn.style.color = '#fff';
-            } else {
-                bidsBtn.style.background = '#f5b041'; bidsBtn.style.color = '#000';
-                resBtn.style.background = '#334155'; resBtn.style.color = '#fff';
-            }
+            const tabs = {
+                res: document.getElementById('amar-adm-page-res-btn'),
+                bids: document.getElementById('amar-adm-page-bids-btn'),
+                load: document.getElementById('amar-adm-page-load-btn'),
+                help: document.getElementById('amar-adm-page-help-btn')
+            };
+            Object.keys(tabs).forEach(k => {
+                if (!tabs[k]) return;
+                if (k === subPage) {
+                    tabs[k].style.background = '#f5b041';
+                    tabs[k].style.color = '#000';
+                } else {
+                    tabs[k].style.background = '#334155';
+                    tabs[k].style.color = '#fff';
+                }
+            });
             renderAmarAdminWorkspace(activeAmarAdminMarketId);
         }
 
@@ -3334,42 +3454,143 @@
             renderAmarAdminWorkspace(mId);
         }
 
+        function sendAmarAdminHelpReply(msgId) {
+            if (!isCurrentUserSuperAdmin()) return;
+            const inp = document.getElementById(`amar-help-reply-inp-${msgId}`);
+            if (!inp) return;
+            const rep = inp.value.trim();
+            if (!rep) return;
+            amarHelpMessages = (amarHelpMessages || []).map(item => {
+                if (String(item.id) === String(msgId)) {
+                    return { ...item, reply: rep.slice(0, 500), replyTime: getIndiaNow().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) };
+                }
+                return item;
+            });
+            db.ref('amarHelpMessages').set(amarHelpMessages);
+            renderAmarAdminWorkspace(activeAmarAdminMarketId);
+        }
+
+        function updateAmarHelpBadgeCount() {
+            const cycleKey = getAmarCycleDateKey();
+            const pendingCount = (amarHelpMessages || []).filter(m => (!m.amarCycleKey || m.amarCycleKey === cycleKey) && !m.reply).length;
+            const badge = document.getElementById('amar-help-badge-count');
+            if (badge) {
+                badge.innerText = pendingCount;
+                if (pendingCount > 0) badge.classList.remove('hidden');
+                else badge.classList.add('hidden');
+            }
+        }
+
         function renderAmarAdminBoxes() {
+            updateAmarHelpBadgeCount();
             const boxGrid = document.getElementById('amar-admin-market-boxes');
             if (!boxGrid) return;
             boxGrid.innerHTML = '';
             AMAR_MARKETS_CONFIG.forEach(m => {
                 let isSel = m.id === activeAmarAdminMarketId;
                 let resObj = amarMarketResults[m.id] || {};
+                let state = getAmarMarketState(m);
                 let curResHtml = formatCleanAmarCardResult(resObj);
                 let isOpen = isAmarMarketOpenNow(m);
+                let lockTag = state.isSunday ? 'SUNDAY बंद' : (!isOpen ? 'CLOSED' : (state.lockedForOpen ? '🔒10m LOCK' : 'OPEN'));
                 boxGrid.innerHTML += `
                     <div class="market-selector-card ${isSel ? 'active-market' : ''}" onclick="selectAmarAdminGameBox('${escapeHtml(m.id)}')">
                         <div style="display:flex; justify-content:space-between; align-items:center;">
-                            <span style="font-weight:900; color:#ffd166; font-size:0.9rem;">🎲 ${escapeHtml(m.name)}</span>
-                            <span style="font-size:0.68rem; font-weight:bold; color:${isOpen ? '#4ade80' : '#f87171'};">${isOpen ? 'OPEN' : 'CLOSED'}</span>
+                            <span style="font-weight:900; color:#ffd166; font-size:0.86rem;">🎲 ${escapeHtml(m.name)}</span>
+                            <span style="font-size:0.65rem; font-weight:bold; color:${isOpen ? '#4ade80' : '#f87171'};">${lockTag}</span>
                         </div>
-                        <div style="font-size:0.7rem; color:#cbd5e1;">${escapeHtml(m.openTime)} - ${escapeHtml(m.closeTime)}</div>
-                        <div style="margin-top:5px;">${curResHtml}</div>
+                        <div style="font-size:0.68rem; color:#cbd5e1;">${escapeHtml(m.openTime)} - ${escapeHtml(m.closeTime)}</div>
+                        <div style="margin-top:4px;">${curResHtml}</div>
                     </div>
                 `;
             });
+        }
+
+        function getAmarMarketLoadAnalysis(mBets) {
+            const openDig = Array(10).fill(0);
+            const closeDig = Array(10).fill(0);
+            const jodiMap = {};
+            const pattiMap = {};
+            let totalPts = 0;
+
+            mBets.forEach(b => {
+                const pts = Number(b.points) || 0;
+                totalPts += pts;
+                const num = String(b.number || '').trim();
+                const sess = String(b.session || b.gameType || '').toUpperCase();
+                if (b.gameMode === 'Single Digit' && /^[0-9]$/.test(num)) {
+                    if (sess === 'CLOSE') closeDig[Number(num)] += pts;
+                    else openDig[Number(num)] += pts;
+                } else if (b.gameMode === 'Jodi Digit') {
+                    jodiMap[num] = (jodiMap[num] || 0) + pts;
+                } else if (b.gameMode && b.gameMode.includes('Pana')) {
+                    pattiMap[num] = (pattiMap[num] || 0) + pts;
+                }
+            });
+
+            const jodiEntries = Object.entries(jodiMap).sort((a, b) => b[1] - a[1]);
+            const pattiEntries = Object.entries(pattiMap).sort((a, b) => b[1] - a[1]);
+
+            const maxOpenVal = Math.max(...openDig);
+            const minOpenVal = Math.min(...openDig);
+            const highOpenDigits = [0,1,2,3,4,5,6,7,8,9].filter(d => openDig[d] === maxOpenVal && maxOpenVal > 0);
+            const safeOpenDigits = [0,1,2,3,4,5,6,7,8,9].filter(d => openDig[d] === minOpenVal);
+
+            const maxCloseVal = Math.max(...closeDig);
+            const minCloseVal = Math.min(...closeDig);
+            const highCloseDigits = [0,1,2,3,4,5,6,7,8,9].filter(d => closeDig[d] === maxCloseVal && maxCloseVal > 0);
+            const safeCloseDigits = [0,1,2,3,4,5,6,7,8,9].filter(d => closeDig[d] === minCloseVal);
+
+            return {
+                openDig, closeDig, jodiEntries, pattiEntries, totalPts,
+                maxOpenVal, highOpenDigits, safeOpenDigits,
+                maxCloseVal, highCloseDigits, safeCloseDigits
+            };
         }
 
         function renderAmarAdminWorkspace(mId) {
             const ws = document.getElementById('amar-selected-game-workspace');
             if (!ws) return;
             const m = AMAR_MARKETS_CONFIG.find(x => x.id === mId) || AMAR_MARKETS_CONFIG[0];
-            const todayKey = getTodayDateKey();
-            const mBets = (amarBets || []).filter(b => (b.dateKey || todayKey) === todayKey && b.marketId === m.id);
+            const cycleKey = getAmarCycleDateKey();
+            const mBets = (amarBets || []).filter(b => (b.amarCycleKey || b.dateKey || cycleKey) === cycleKey && b.marketId === m.id);
             const resObj = amarMarketResults[m.id] || {};
+            const state = getAmarMarketState(m);
             const fState = resObj.forceState || "AUTO";
+            const loadInfo = getAmarMarketLoadAnalysis(mBets);
 
+            const settledCount = mBets.filter(b => b.paidOut).length;
+            const pendingCount = mBets.length - settledCount;
+            const lockStatusText = state.isSunday
+                ? "🎉 Sunday — Band hai Market"
+                : (state.lockedForClose
+                    ? "🔒 Close Box Locked (10 min rule)"
+                    : (state.lockedForOpen
+                        ? "🔒 Open Box Locked (10 min rule — लोड चेक करें)"
+                        : "🟢 Open & Close Booking चालू"));
+
+            // 1. RESULT BOX (with Morning 9 AM history + Next Work / Load Summary)
             if (activeAmarAdminSubPage === 'res') {
                 let autoJodiPreview = (resObj.openDigit && resObj.closeDigit) ? `${resObj.openDigit}${resObj.closeDigit}` : (resObj.jodi || "--");
+
+                // All markets result summary until 9:00 AM
+                let dailyResultsRows = AMAR_MARKETS_CONFIG.map(mk => {
+                    const r = amarMarketResults[mk.id] || {};
+                    const st = getAmarMarketState(mk);
+                    const disp = formatCleanAmarCardResult(r);
+                    return `
+                        <tr>
+                            <td style="text-align:left;"><b>${escapeHtml(mk.name)}</b><br><span style="font-size:0.68rem; color:#94a3b8;">${escapeHtml(mk.openTime)} - ${escapeHtml(mk.closeTime)}</span></td>
+                            <td>${disp}</td>
+                            <td style="font-size:0.7rem; color:${st.lockedForOpen ? '#fbbf24' : '#4ade80'};">${st.isSunday ? 'रविवार बंद' : (st.lockedForOpen ? '🔒 10m लॉक' : 'खुला है')}</td>
+                        </tr>
+                    `;
+                }).join('');
+
                 ws.innerHTML = `
                     <div class="admin-input-group" style="border-style:solid; border-color:#f5b041;">
-                        <h4 style="color:#ffd166; font-size:0.98rem; margin-bottom:8px;">🎯 ${escapeHtml(m.name)} — रिजल्ट पेज व मार्केट कंट्रोल</h4>
+                        <h4 style="color:#ffd166; font-size:0.98rem; margin-bottom:4px;">🎯 1. ${escapeHtml(m.name)} — रिजल्ट व आगे का काम बॉक्स</h4>
+                        <div style="font-size:0.76rem; color:#7ef9ff; margin-bottom:8px;">⏰ समय: <b>${escapeHtml(m.openTime)} - ${escapeHtml(m.closeTime)}</b> • स्थिति: <b>${lockStatusText}</b></div>
 
                         <div style="background:#10101c; padding:8px; border-radius:8px; border:1px solid #f59e0b; margin-bottom:10px;">
                             <div style="font-size:0.8rem; color:#ffd166; font-weight:bold; margin-bottom:6px;">🔐 मार्केट स्थिति (${escapeHtml(fState)}):</div>
@@ -3388,7 +3609,7 @@
                             <button type="button" class="btn" style="background:#0284c7; color:#fff; padding:8px; font-size:0.85rem;" onclick="saveAmarGameOpenStep()">✅ Open Result सेव करें</button>
                         </div>
 
-                        <div style="background:#120f24; padding:8px; border-radius:8px; border:1px solid #4ade80;">
+                        <div style="background:#120f24; padding:8px; border-radius:8px; border:1px solid #4ade80; margin-bottom:10px;">
                             <div style="font-size:0.84rem; color:#4ade80; font-weight:bold; margin-bottom:4px;">2️⃣ फिर Close डालें (क्लोज पत्ती + अंक):</div>
                             <input type="text" id="ws-close-patti" placeholder="Close Pana (उदा. 300)" maxlength="3" value="${escapeHtml(resObj.closePatti || '')}" oninput="updateAdminPattiStrip(this.value, 'ws-close-patti', 'ws-close-patti-strip')">
                             <div id="ws-close-patti-strip" class="pana-horizontal-strip hidden"></div>
@@ -3396,70 +3617,126 @@
                             <div style="font-size:0.8rem; color:#ffd166; margin:4px 0;">🔢 बनने वाली Jodi: <b id="ws-jodi-preview">${escapeHtml(autoJodiPreview)}</b></div>
                             <button type="button" class="btn" style="background:#16a34a; color:#fff; padding:9px; font-size:0.9rem;" onclick="saveAmarGameCloseAndPayStep()">🚀 Close + Jodi सेव करें व भुगतान करें</button>
                         </div>
+
+                        <div style="background:#0f172a; padding:9px; border-radius:8px; border:1px solid #f59e0b; margin-bottom:10px; text-align:left;">
+                            <div style="font-size:0.86rem; color:#fbbf24; font-weight:900; margin-bottom:5px;">🧭 आगे का काम — ${escapeHtml(m.name)} (Live Load व Settlement स्थिति)</div>
+                            <div style="font-size:0.78rem; color:#e2e8f0; line-height:1.55;">
+                                • <b>कुल सक्रिय लोड:</b> ₹${loadInfo.totalPts} (${mBets.length} दांव • Settled: <span style="color:#4ade80;">${settledCount}</span> | Pending/Live: <span style="color:#fbbf24;">${pendingCount}</span>)<br>
+                                • <b>ज़्यादा लोड (Risky) ओपन अंक:</b> ${loadInfo.highOpenDigits.length ? `<span style="color:#f87171; font-weight:bold;">${loadInfo.highOpenDigits.join(', ')} (₹${loadInfo.maxOpenVal})</span>` : 'कोई भारी लोड नहीं'} | <b>कम लोड:</b> <span style="color:#4ade80;">${loadInfo.safeOpenDigits.slice(0,4).join(', ')}</span><br>
+                                • <b>ज़्यादा लोड क्लोज अंक:</b> ${loadInfo.highCloseDigits.length ? `<span style="color:#f87171; font-weight:bold;">${loadInfo.highCloseDigits.join(', ')} (₹${loadInfo.maxCloseVal})</span>` : 'कोई भारी लोड नहीं'} | <b>टॉप जोड़ी/पत्ती:</b> ${loadInfo.jodiEntries[0] ? `जोड़ी ${escapeHtml(loadInfo.jodiEntries[0][0])} (₹${loadInfo.jodiEntries[0][1]})` : 'कोई जोड़ी नहीं'}${loadInfo.pattiEntries[0] ? ` • पत्ती ${escapeHtml(loadInfo.pattiEntries[0][0])} (₹${loadInfo.pattiEntries[0][1]})` : ''}
+                            </div>
+                        </div>
+
+                        <div style="background:#10101c; padding:8px; border-radius:8px; border:1px solid #6366f1;">
+                            <div style="font-size:0.84rem; color:#a5b4fc; font-weight:bold; margin-bottom:4px;">📜 आज की रिजल्ट हिस्ट्री (सुबह 9:00 AM तक सुरक्षित)</div>
+                            <table class="bid-table" style="margin-top:4px;">
+                                <thead><tr><th>मार्केट व समय</th><th>रिजल्ट</th><th>स्थिति</th></tr></thead>
+                                <tbody>${dailyResultsRows}</tbody>
+                            </table>
+                        </div>
                     </div>
                 `;
                 return;
             }
 
-            let digitTotals = [0,0,0,0,0,0,0,0,0,0];
-            let jodiTotal = 0;
+            // 2. REAL KHEL / BIDS BOX
+            if (activeAmarAdminSubPage === 'bids') {
+                let betsRowsHtml = mBets.length === 0
+                    ? `<tr><td colspan="4" style="color:#94a3b8;">इस खेल में अभी तक कोई दांव या AI पर्ची नहीं लगी है (सुबह 9:00 AM तक का रिकॉर्ड)।</td></tr>`
+                    : mBets.map(b => `
+                        <tr>
+                            <td><b>${escapeHtml(b.number)}</b><br><span style="font-size:0.7rem; color:#7ef9ff;">${escapeHtml(b.hindiKind || b.gameMode)} (${escapeHtml(b.session)})</span></td>
+                            <td style="color:#ffd166; font-weight:bold;">₹${escapeHtml(b.points)}</td>
+                            <td style="font-size:0.7rem; color:#cbd5e1;">${escapeHtml(b.user)}<br>${escapeHtml(b.time)}</td>
+                            <td style="font-size:0.7rem; font-weight:bold; color:${b.paidOut ? '#4ade80' : '#fbbf24'};">${b.paidOut ? `WIN ₹${b.wonPoints || 0}` : 'LIVE'}</td>
+                        </tr>
+                    `).join('');
 
-            mBets.forEach(b => {
-                let pts = Number(b.points) || 0;
-                let num = String(b.number).trim();
-                if (b.gameMode === 'Single Digit' && num.length === 1) {
-                    let d = parseInt(num, 10);
-                    if (!isNaN(d)) digitTotals[d] += pts;
-                } else if (b.gameMode === 'Jodi Digit') {
-                    jodiTotal += pts;
-                } else if (b.gameMode.includes('Pana') && num.length === 3) {
-                    let sumD = num.split('').reduce((a,c)=>Number(a)+Number(c),0) % 10;
-                    digitTotals[sumD] += pts;
-                }
-            });
+                ws.innerHTML = `
+                    <div class="admin-input-group" style="border-style:solid; border-color:#38bdf8;">
+                        <h4 style="color:#7ef9ff; font-size:0.98rem; margin-bottom:4px;">📊 2. ${escapeHtml(m.name)} — रियल खेल व दांव (Bids) बॉक्स</h4>
+                        <div style="font-size:0.75rem; color:#cbd5e1; margin-bottom:8px;">⏰ खेल समय: <b>${escapeHtml(m.openTime)} - ${escapeHtml(m.closeTime)}</b> • कुल दांव: <b>${mBets.length}</b> • कुल पॉइंट्स: <b>₹${loadInfo.totalPts}</b></div>
 
-            let grid09Html = '';
-            for (let d = 0; d <= 9; d++) {
-                grid09Html += `
-                    <div class="admin-num-stat">
-                        <span style="color:#ffd166; font-weight:bold;">अंक ${d}</span>
-                        <span style="color:#fff; font-weight:bold;">₹${digitTotals[d]}</span>
+                        <div style="background:#10101c; padding:8px; border-radius:8px; border:1px solid #6366f1;">
+                            <div style="font-size:0.84rem; color:#a5b4fc; font-weight:bold; margin-bottom:4px;">🎟️ किस यूज़र ने कौन-सा आंकड़ा / जोड़ी / पत्ती लगाई (सुबह 9:00 AM तक)</div>
+                            <div style="max-height:320px; overflow-y:auto;">
+                                <table class="bid-table" style="margin-top:4px;">
+                                    <thead><tr><th>नंबर / प्रकार</th><th>Pts</th><th>User / Time</th><th>स्थिति</th></tr></thead>
+                                    <tbody>${betsRowsHtml}</tbody>
+                                </table>
+                            </div>
+                        </div>
                     </div>
                 `;
+                return;
             }
 
-            let betsRowsHtml = mBets.length === 0
-                ? `<tr><td colspan="3" style="color:#94a3b8;">इस गेम में आज कोई Bet या AI पर्ची नहीं लगी है।</td></tr>`
-                : mBets.map(b => `
-                    <tr>
-                        <td><b>${escapeHtml(b.number)}</b><br><span style="font-size:0.72rem; color:#7ef9ff;">${escapeHtml(b.hindiKind || b.gameMode)} (${escapeHtml(b.session)})</span></td>
-                        <td style="color:#ffd166; font-weight:bold;">₹${escapeHtml(b.points)}</td>
-                        <td style="font-size:0.72rem; color:#cbd5e1;">${escapeHtml(b.user)}<br>${escapeHtml(b.time)}</td>
-                    </tr>
+            // 3. LOAD BOX (Good Luck style 0-9 Open, 0-9 Close, Jodi, Patti + 10-min pre-lock check)
+            if (activeAmarAdminSubPage === 'load') {
+                const openHtml = [0,1,2,3,4,5,6,7,8,9].map(d => {
+                    const v = loadInfo.openDig[d];
+                    const cls = v === 0 ? 'load-highlight-zero' : (v >= 500 ? 'load-highlight-high' : '');
+                    return `<div class="admin-num-stat ${cls}"><span>ओपन <b>${d}</b></span><span>₹${v}</span></div>`;
+                }).join('');
+
+                const closeHtml = [0,1,2,3,4,5,6,7,8,9].map(d => {
+                    const v = loadInfo.closeDig[d];
+                    const cls = v === 0 ? 'load-highlight-zero' : (v >= 500 ? 'load-highlight-high' : '');
+                    return `<div class="admin-num-stat ${cls}"><span>क्लोज <b>${d}</b></span><span>₹${v}</span></div>`;
+                }).join('');
+
+                ws.innerHTML = `
+                    <div class="admin-input-group" style="border-style:solid; border-color:#fbbf24;">
+                        <h4 style="color:#fbbf24; font-size:0.98rem; margin-bottom:4px;">⚡ 3. ${escapeHtml(m.name)} — लाइव लोड (Load) बॉक्स</h4>
+                        <div style="font-size:0.75rem; color:#7ef9ff; margin-bottom:8px;">⏰ समय: <b>${escapeHtml(m.openTime)} - ${escapeHtml(m.closeTime)}</b> • ${lockStatusText}</div>
+
+                        <div style="background:#10101c; padding:8px; border-radius:8px; border:1px solid #f59e0b; margin-bottom:8px;">
+                            <div style="font-size:0.84rem; font-weight:900; color:#ffd166; margin-bottom:4px;">🔹 ओपन अंक लोड (0–9):</div>
+                            <div class="admin-grid-10">${openHtml}</div>
+                        </div>
+
+                        <div style="background:#10101c; padding:8px; border-radius:8px; border:1px solid #38bdf8; margin-bottom:8px;">
+                            <div style="font-size:0.84rem; font-weight:900; color:#7ef9ff; margin-bottom:4px;">🔸 क्लोज अंक लोड (0–9):</div>
+                            <div class="admin-grid-10">${closeHtml}</div>
+                        </div>
+
+                        <div style="background:#10101c; padding:8px; border-radius:8px; border:1px solid #4ade80; margin-bottom:8px; text-align:left;">
+                            <div style="font-size:0.84rem; font-weight:900; color:#4ade80; margin-bottom:4px;">🔢 जोड़ी लोड (${loadInfo.jodiEntries.length}):</div>
+                            <div style="font-size:0.8rem; color:#e2e8f0;">${loadInfo.jodiEntries.length ? loadInfo.jodiEntries.map(([k,v]) => `<b>${escapeHtml(k)}</b>: ₹${v}`).join(' • ') : 'कोई जोड़ी दांव नहीं'}</div>
+                        </div>
+
+                        <div style="background:#10101c; padding:8px; border-radius:8px; border:1px solid #f472b6; text-align:left;">
+                            <div style="font-size:0.84rem; font-weight:900; color:#f472b6; margin-bottom:4px;">🃏 पत्ती (Pana) लोड (${loadInfo.pattiEntries.length}):</div>
+                            <div style="font-size:0.8rem; color:#e2e8f0;">${loadInfo.pattiEntries.length ? loadInfo.pattiEntries.map(([k,v]) => `<b>${escapeHtml(k)}</b>: ₹${v}`).join(' • ') : 'कोई पत्ती दांव नहीं'}</div>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            // 4. HELP BOX (Auto-clears next day 9:00 AM)
+            const dailyHelps = (amarHelpMessages || []).filter(item => !item.amarCycleKey || item.amarCycleKey === cycleKey);
+            let helpRowsHtml = dailyHelps.length === 0
+                ? `<p style="font-size:0.8rem; color:#94a3b8;">आज सुबह 9:00 AM से अभी तक कोई सहायता संदेश नहीं आया है।</p>`
+                : dailyHelps.map(item => `
+                    <div class="req-card" style="margin-bottom:8px; padding:8px; text-align:left;">
+                        <div style="display:flex; justify-content:space-between; font-size:0.76rem; color:#ffd166;">
+                            <b>📱 यूज़र: ${escapeHtml(item.user)}</b>
+                            <span>${escapeHtml(item.time || '')}</span>
+                        </div>
+                        <div style="margin:5px 0; font-size:0.84rem; color:#fff;">${escapeHtml(item.message)}</div>
+                        ${item.reply ? `<div style="background:#0d2818; border:1px solid #22c55e; border-radius:6px; padding:5px 7px; font-size:0.78rem; color:#a7f3d0; margin-bottom:5px;">✅ एडमिन जवाब: ${escapeHtml(item.reply)}</div>` : ''}
+                        <div style="display:flex; gap:6px; margin-top:4px;">
+                            <input type="text" id="amar-help-reply-inp-${escapeHtml(item.id)}" placeholder="यूज़र को जवाब लिखें..." value="${escapeHtml(item.reply || '')}" style="margin:0; padding:6px; font-size:0.8rem;">
+                            <button type="button" class="btn" style="width:auto; margin:0; padding:6px 10px; font-size:0.78rem; background:#16a34a; color:#fff;" onclick="sendAmarAdminHelpReply('${escapeHtml(item.id)}')">भेजें</button>
+                        </div>
+                    </div>
                 `).join('');
 
             ws.innerHTML = `
-                <div class="admin-input-group" style="border-style:solid; border-color:#38bdf8;">
-                    <h4 style="color:#7ef9ff; font-size:0.98rem; margin-bottom:8px;">📊 ${escapeHtml(m.name)} — दांव (Bids) व AI पर्ची पेज</h4>
-
-                    <div style="background:#10101c; padding:8px; border-radius:8px; border:1px solid #f59e0b; margin-bottom:10px;">
-                        <div style="font-size:0.84rem; color:#fbbf24; font-weight:bold; margin-bottom:6px;">⚡ 0–9 अंक व जोड़ी लोड</div>
-                        <div style="display:flex; justify-content:space-between; align-items:center; background:#1c1930; padding:7px; border-radius:6px; margin-bottom:6px;">
-                            <span style="font-size:0.82rem; color:#ffd166; font-weight:bold;">🔢 जोड़ी कुल पॉइंट्स:</span>
-                            <span style="font-size:0.95rem; font-weight:900; color:#4ade80;">₹${jodiTotal}</span>
-                        </div>
-                        <div class="admin-grid-10">${grid09Html}</div>
-                    </div>
-
-                    <div style="background:#10101c; padding:8px; border-radius:8px; border:1px solid #6366f1;">
-                        <div style="font-size:0.86rem; color:#a5b4fc; font-weight:bold; margin-bottom:4px;">🎟️ ${escapeHtml(m.name)} की लगी हुई Bets व AI पर्चियाँ (${mBets.length})</div>
-                        <div style="max-height:240px; overflow-y:auto;">
-                            <table class="bid-table" style="margin-top:4px;">
-                                <thead><tr><th>नंबर / प्रकार</th><th>Pts</th><th>User / Time</th></tr></thead>
-                                <tbody>${betsRowsHtml}</tbody>
-                            </table>
-                        </div>
-                    </div>
+                <div class="admin-input-group" style="border-style:solid; border-color:#f43f5e;">
+                    <h4 style="color:#fda4af; font-size:0.98rem; margin-bottom:6px;">🤖 4. Amar duniya हेल्प बॉक्स (सुबह 9:00 AM तक रिकॉर्ड)</h4>
+                    <div style="max-height:360px; overflow-y:auto;">${helpRowsHtml}</div>
                 </div>
             `;
         }
@@ -3648,18 +3925,10 @@
         }
 
         function renderAmarAdminHelpInbox() {
-            const box = document.getElementById('amar-admin-help-inbox');
-            if (!box) return;
-            if (!amarHelpMessages || amarHelpMessages.length === 0) {
-                box.innerHTML = `<p style="font-size:0.78rem; color:#94a3b8;">कोई सहायता संदेश नहीं है।</p>`;
-                return;
+            updateAmarHelpBadgeCount();
+            if (!document.getElementById('amar-admin-section').classList.contains('hidden') && activeAmarAdminSubPage === 'help') {
+                renderAmarAdminWorkspace(activeAmarAdminMarketId);
             }
-            box.innerHTML = amarHelpMessages.slice(0, 15).map(m => `
-                <div class="req-card" style="margin-bottom:6px; padding:7px;">
-                    <b>यूज़र:</b> ${escapeHtml(m.user)} <span style="float:right; font-size:0.72rem; color:#94a3b8;">${escapeHtml(m.time)}</span><br>
-                    <span>${escapeHtml(m.message)}</span>
-                </div>
-            `).join('');
         }
 
         function updateWalletUI() {
@@ -4146,7 +4415,7 @@
 
             batch.forEach(item => {
                 let betObj = {
-                    id: Date.now() + Math.random(), createdAt: Date.now(), dateKey: todayKey, user: activeUserPhone,
+                    id: Date.now() + Math.random(), createdAt: Date.now(), dateKey: todayKey, amarCycleKey: getAmarCycleDateKey(), user: activeUserPhone,
                     lottery: lName, lotteryType: currentType, gameMode: 'Single Digit',
                     hindiKind: gType === 'CLOSE' ? 'क्लोज' : 'ओपन',
                     gameType: gType, slotTime: slotStr, number: item.digit, points: item.points,
@@ -4206,7 +4475,7 @@
 
             itemsToSubmit.forEach(item => {
                 let betObj = {
-                    id: Date.now() + Math.random(), createdAt: Date.now(), dateKey: todayKey, user: activeUserPhone,
+                    id: Date.now() + Math.random(), createdAt: Date.now(), dateKey: todayKey, amarCycleKey: getAmarCycleDateKey(), user: activeUserPhone,
                     lottery: lName, lotteryType: currentType, gameMode: currentGameMode, hindiKind: hKind,
                     gameType: item.gameType, slotTime: slotStr, number: item.number, points: item.points,
                     mobileTime: mobileTimeStr, time: mobileTimeStr, paidOut: false
@@ -5876,6 +6145,9 @@
             if (snap.exists()) {
                 amarBets = Array.isArray(snap.val()) ? snap.val() : Object.values(snap.val());
                 updateAdminPointsPoolUI();
+                if (!document.getElementById('amar-admin-section').classList.contains('hidden')) {
+                    renderAmarAdminWorkspace(activeAmarAdminMarketId);
+                }
             }
         });
 
