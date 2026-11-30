@@ -183,21 +183,45 @@
         .dropdown-item:hover { background: var(--secondary); color: #000; }
         .dropdown-item:last-child { border-bottom: none; }
 
+        @keyframes badgeRedPulse {
+            0%, 100% { box-shadow: 0 0 6px #ef4444, 0 0 12px #fde047; transform: scale(1); }
+            50% { box-shadow: 0 0 14px #ff2222, 0 0 22px #fef08a; transform: scale(1.12); }
+        }
         .count-pill-badge {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-width: 18px;
-            height: 18px;
+            min-width: 19px;
+            height: 19px;
             padding: 0 5px;
             border-radius: 999px;
-            background: #ef4444;
+            background: linear-gradient(135deg, #ef4444, #b91c1c);
             color: #ffffff;
-            font-size: 0.68rem;
+            font-size: 0.7rem;
             font-weight: 900;
-            border: 1px solid #fef08a;
+            border: 1.5px solid #fef08a;
             margin-left: 4px;
             line-height: 1;
+            animation: badgeRedPulse 1.1s infinite;
+        }
+        .chat-attach-img {
+            max-width: 180px;
+            max-height: 180px;
+            border-radius: 8px;
+            border: 2px solid #f5b041;
+            display: block;
+            margin-top: 6px;
+            cursor: zoom-in;
+            object-fit: contain;
+            background: #000;
+        }
+        .photo-upload-box {
+            background: #141226;
+            border: 1.5px dashed #38bdf8;
+            border-radius: 8px;
+            padding: 8px;
+            margin: 8px 0;
+            text-align: left;
         }
 
         .container { max-width: 680px; margin: 14px auto; padding: 15px; background: #1b1926; border: 2px solid var(--secondary); border-radius: 14px; box-shadow: 0 0 22px rgba(212,175,55,0.2); position: relative; }
@@ -873,7 +897,7 @@
             <button type="button" class="bottom-nav-btn" onclick="openAmarGameChartModal()"><span class="icon">📈</span>Game Chart</button>
             <button type="button" class="bottom-nav-btn" onclick="backToGoodLuckHome()" style="color:#ffd166;"><span class="icon">🏠</span>Home</button>
             <button type="button" class="bottom-nav-btn" onclick="openAmarRatesModal()"><span class="icon">📊</span>Rates</button>
-            <button type="button" class="bottom-nav-btn" onclick="openAmarHelpAIModal()"><span class="icon">🤖</span>सहायता</button>
+            <button type="button" class="bottom-nav-btn" onclick="openAmarHelpAIModal()"><span class="icon">🤖</span><span>सहायता <span id="amar-user-help-badge" class="count-pill-badge hidden">0</span></span></button>
         </div>
     </div>
 
@@ -986,9 +1010,15 @@
     <div class="modal hidden" id="amar-help-ai-modal">
         <div class="modal-content" style="background:#131026; border-color:#f5b041;">
             <h3 style="color:#ffd166; margin-bottom:8px;">🤖 सहायता केंद्र (Amar duniya)</h3>
-            <p style="font-size:0.78rem; color:#cbd5e1; margin-bottom:8px;">आपका संदेश सीधे सहायता विभाग में भेजा जाएगा।</p>
-            <textarea id="amar-help-msg-input" rows="3" placeholder="यहाँ अपना संदेश या सवाल लिखें..."></textarea>
-            <button type="button" class="btn" style="background:#16a34a; color:#fff;" onclick="sendAmarHelpToAdmin()">📤 संदेश भेजें</button>
+            <p style="font-size:0.78rem; color:#cbd5e1; margin-bottom:8px;">आपका संदेश और फ़ोटो सीधे सहायता विभाग में भेजे जाएंगे और एडमिन का जवाब यहीं दिखेगा।</p>
+            <div class="bot-chat-box" id="amar-user-help-history-box" style="max-height:200px; margin-bottom:8px;"></div>
+            <textarea id="amar-help-msg-input" rows="2" placeholder="यहाँ अपना संदेश या सवाल लिखें..."></textarea>
+            <div class="photo-upload-box">
+                <label style="font-size:0.78rem; color:#7ef9ff; font-weight:bold; display:block; margin-bottom:4px;">📷 पेमेंट या समस्या की फ़ोटो चुनें (वैकल्पिक):</label>
+                <input type="file" id="amar-help-photo-input" accept="image/*" onchange="handleChatPhotoSelect(this, 'amar_help', 'amar-help-photo-preview')" style="padding:5px; font-size:0.78rem; margin:0;">
+                <img id="amar-help-photo-preview" src="" alt="Preview" class="hidden" style="max-height:110px; margin:6px auto 0 auto; display:block; border-radius:6px; border:1px solid #f5b041;">
+            </div>
+            <button type="button" class="btn" style="background:#16a34a; color:#fff;" onclick="sendAmarHelpToAdmin()">📤 संदेश व फ़ोटो भेजें</button>
             <button type="button" class="btn" style="background:#4b5563; color:#fff;" onclick="closeAmarHelpAIModal()">बंद करें</button>
         </div>
     </div>
@@ -1322,11 +1352,22 @@
             <div class="dep-help-note">
                 💡 <b>जरूरी सूचना:</b> न्यूनतम डिपॉजिट ₹99 है। डिपॉजिट स्वीकृत होते ही आपका ₹20 लॉक्ड बोनस तुरंत आपके बैलेंस में जुड़ जाएगा।
             </div>
-            <input type="number" id="dep-amount" placeholder="राशि (₹) दर्ज करें (Min ₹99)" value="99" min="99">
+            <div id="dep-amount-low-warning" class="inline-feedback-banner fb-error hidden" style="margin:6px 0; font-size:0.78rem;">
+                ⚠️ चेतावनी: न्यूनतम 99 पॉइंट ऐड करना अनिवार्य है! 99 से कम राशि स्वीकार नहीं होगी।
+            </div>
+            <div id="dep-utr-amount-reminder" class="inline-feedback-banner fb-info hidden" style="margin:6px 0; font-size:0.78rem; border-color:#f59e0b; color:#fde047;">
+                🔔 याद दिलाना: आपने UTR नंबर लिखा है — कृपया ऊपर वाले बॉक्स में बिल्कुल वही सही पेमेंट अमाउंट (कम से कम 99) डालना न भूलें!
+            </div>
+            <input type="number" id="dep-amount" placeholder="न्यूनतम 99 पॉइंट ऐड करें" min="99" oninput="onDepositAmountInput(this.value)">
             <button type="button" class="btn" id="direct-upi-pay-btn" style="background:#25D366; color:#fff; margin-bottom:5px;" onclick="handleCopyAndPayApp()">
                 📱 UPI ID कॉपी करें & UPI ऐप खोलें
             </button>
-            <input type="text" id="utr-input" placeholder="12-अंकों का UTR नंबर" maxlength="12">
+            <input type="text" id="utr-input" placeholder="12-अंकों का UTR नंबर दर्ज करें" maxlength="12" oninput="onDepositUtrInput(this.value)">
+            <div class="photo-upload-box">
+                <label style="font-size:0.78rem; color:#7ef9ff; font-weight:bold; display:block; margin-bottom:4px;">📸 पेमेंट स्क्रीनशॉट अपलोड करें (सीधे एडमिन पैनल में दिखेगा):</label>
+                <input type="file" id="dep-screenshot-file" accept="image/*" onchange="handleDepositScreenshotUpload(this)" style="padding:5px; font-size:0.78rem; margin:0;">
+                <img id="dep-screenshot-preview" src="" alt="Payment Screenshot" class="hidden" style="max-height:120px; margin:6px auto 0 auto; display:block; border-radius:6px; border:2px solid #f5b041; cursor:zoom-in;" onclick="openFullscreenQRZoom(this.src, 'पेमेंट स्क्रीनशॉट प्रीव्यू')">
+            </div>
             <button type="button" class="btn" onclick="submitDeposit()">पेमेंट सत्यापित करें</button>
             <h4 style="color:var(--secondary); font-size:0.85rem; margin-top:12px; text-align:left;">📜 आपकी डिपॉजिट व विड्रॉल हिस्ट्री:</h4>
             <div class="result-line-box" id="user-transaction-history-box" style="max-height:120px; font-size:0.75rem; text-align:left;"></div>
@@ -1376,7 +1417,13 @@
                 <div class="bot-chat-box" id="bot-chat-history">
                     <div class="bot-msg">नमस्कार! आपकी क्या सहायता कर सकते हैं?</div>
                 </div>
+                <div id="user-help-requests-replies-box" style="margin-top:8px;"></div>
                 <input type="text" id="bot-user-input" placeholder="यहाँ अपना सवाल या सहायता संदेश लिखें..." style="margin:5px 0; font-size:0.85rem; padding:8px;">
+                <div class="photo-upload-box" style="margin:5px 0; padding:6px;">
+                    <label style="font-size:0.76rem; color:#7ef9ff; font-weight:bold; display:block; margin-bottom:3px;">📷 पेमेंट या समस्या की फ़ोटो चुनें (Online Admin व सहायता रिक्वेस्ट दोनों के लिए):</label>
+                    <input type="file" id="user-help-photo-input" accept="image/*" onchange="handleChatPhotoSelect(this, 'user_help', 'user-help-photo-preview')" style="padding:4px; font-size:0.76rem; margin:0;">
+                    <img id="user-help-photo-preview" src="" alt="Preview" class="hidden" style="max-height:100px; margin:5px auto 0 auto; display:block; border-radius:6px; border:1px solid #f5b041;">
+                </div>
                 <div style="display:flex; gap:5px;">
                     <button type="button" class="btn" style="margin:0; padding:8px; font-size:0.85rem; background:#2563eb; color:#fff;" onclick="sendOnlineAdminChatMessage()">🟢 Online Admin</button>
                     <button type="button" class="btn" style="margin:0; padding:8px; font-size:0.85rem; background:#28a745; color:#fff;" onclick="sendRequestToAdmin()">सहायता रिक्वेस्ट भेजें</button>
@@ -1622,6 +1669,87 @@
         let selectedAdminUserPhone = "";
         let selectedHelpUserPhone = "";
         let withdrawQrBase64 = "";
+        let depositScreenshotBase64 = "";
+        let pendingPhotoBuffers = {
+            user_help: "",
+            amar_help: "",
+            admin_users_chat: "",
+            admin_help_chat: "",
+            admin_req_reply: "",
+            admin_amar_reply: ""
+        };
+
+        function handleChatPhotoSelect(input, bufferKey, previewImgId) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            compressQrImageFile(file, function(dataUrl) {
+                pendingPhotoBuffers[bufferKey] = dataUrl;
+                const img = document.getElementById(previewImgId);
+                if (img) {
+                    img.src = dataUrl;
+                    img.classList.remove('hidden');
+                }
+            });
+        }
+
+        function clearChatPhotoBuffer(bufferKey, inputId, previewImgId) {
+            pendingPhotoBuffers[bufferKey] = "";
+            const inp = document.getElementById(inputId);
+            if (inp) inp.value = "";
+            const img = document.getElementById(previewImgId);
+            if (img) {
+                img.src = "";
+                img.classList.add('hidden');
+            }
+        }
+
+        function getUserSeenReplyTimestamps(uPhone) {
+            try {
+                return JSON.parse(localStorage.getItem('gll_seen_replies_' + uPhone) || '{}');
+            } catch (e) { return {}; }
+        }
+
+        function markAllUserRepliesAsSeen(uPhone) {
+            if (!uPhone) return;
+            const seen = getUserSeenReplyTimestamps(uPhone);
+            const msgs = Array.isArray(liveAdminUserChats[uPhone]) ? liveAdminUserChats[uPhone] : [];
+            msgs.forEach(m => {
+                if (m && m.sender === 'admin' && m.id) seen['chat_' + m.id] = true;
+            });
+            (helpRequests || []).forEach(r => {
+                if (r && String(r.user) === String(uPhone) && (r.adminReply || r.adminReplyImage)) {
+                    seen['req_' + r.id + '_' + (r.replyTime || '1')] = true;
+                }
+            });
+            (amarHelpMessages || []).forEach(m => {
+                if (m && String(m.user) === String(uPhone) && (m.reply || m.replyImage)) {
+                    seen['amar_' + m.id + '_' + (m.replyTime || '1')] = true;
+                }
+            });
+            try { localStorage.setItem('gll_seen_replies_' + uPhone, JSON.stringify(seen)); } catch (e) {}
+            updateAdminBadgesAndLiveUsers();
+        }
+
+        function countUnreadAdminRepliesForUser(uPhone) {
+            if (!uPhone) return 0;
+            const seen = getUserSeenReplyTimestamps(uPhone);
+            let cnt = 0;
+            const msgs = Array.isArray(liveAdminUserChats[uPhone]) ? liveAdminUserChats[uPhone] : [];
+            msgs.forEach(m => {
+                if (m && m.sender === 'admin' && m.id && !seen['chat_' + m.id]) cnt++;
+            });
+            (helpRequests || []).forEach(r => {
+                if (r && String(r.user) === String(uPhone) && (r.adminReply || r.adminReplyImage)) {
+                    if (!seen['req_' + r.id + '_' + (r.replyTime || '1')]) cnt++;
+                }
+            });
+            (amarHelpMessages || []).forEach(m => {
+                if (m && String(m.user) === String(uPhone) && (m.reply || m.replyImage)) {
+                    if (!seen['amar_' + m.id + '_' + (m.replyTime || '1')]) cnt++;
+                }
+            });
+            return cnt;
+        }
 
         function deterministicHash(str) {
             let h = 2166136261 >>> 0;
@@ -2245,13 +2373,17 @@
                 }
             };
 
+            const curUser = getCurrentSessionPhone();
+            const userUnreadReplies = curUser ? countUnreadAdminRepliesForUser(curUser) : 0;
+
             setBadge('badge-dep-count', pendingDeps);
             setBadge('badge-wit-count', pendingWits);
             setBadge('badge-req-count', pendingReqs);
             setBadge('badge-users-chat-count', unreadUserChats);
             setBadge('admin-trigger-badge', totalPending);
-            setBadge('user-menu-help-badge', pendingReqs);
-            setBadge('dropdown-help-badge', pendingReqs);
+            setBadge('user-menu-help-badge', userUnreadReplies);
+            setBadge('dropdown-help-badge', userUnreadReplies);
+            setBadge('amar-user-help-badge', userUnreadReplies);
 
             const nowMs = Date.now();
             const activeNames = Object.entries(onlineUsersMap || {})
@@ -2308,14 +2440,16 @@
             setInlineFeedback("main-inline-feedback", "📞 बातचीत का अनुरोध भेज दिया गया है।", "success");
         }
 
-        function sendLiveChatMessageToUser(targetPhone, text, senderRole) {
-            if (!targetPhone || !text) return;
-            const cleanText = String(text).trim().slice(0, 500);
-            if (!cleanText) return;
+        function sendLiveChatMessageToUser(targetPhone, text, senderRole, imageSrc = "") {
+            if (!targetPhone) return;
+            const cleanText = String(text || '').trim().slice(0, 500);
+            const cleanImg = (imageSrc && String(imageSrc).startsWith('data:image/')) ? String(imageSrc) : "";
+            if (!cleanText && !cleanImg) return;
             const msgObj = {
                 id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
                 sender: senderRole,
-                text: cleanText,
+                text: cleanText || (cleanImg ? "📷 फ़ोटो भेजी गई" : ""),
+                imageSrc: cleanImg,
                 time: getIndiaNow().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
             };
             if (!Array.isArray(liveAdminUserChats[targetPhone])) liveAdminUserChats[targetPhone] = [];
@@ -2964,24 +3098,60 @@
         function toggleAmarMenu() { document.getElementById('amar-dropdown').classList.toggle('show'); }
         function openAmarRatesModal() { document.getElementById('amar-rates-modal').classList.remove('hidden'); }
         function closeAmarRatesModal() { document.getElementById('amar-rates-modal').classList.add('hidden'); }
-        function openAmarHelpAIModal() { document.getElementById('amar-help-ai-modal').classList.remove('hidden'); }
+        function renderAmarUserHelpHistory() {
+            const box = document.getElementById('amar-user-help-history-box');
+            if (!box) return;
+            const u = getCurrentSessionPhone() || activeUserPhone;
+            const myMsgs = (amarHelpMessages || []).filter(m => m && String(m.user) === String(u)).slice().reverse();
+            if (!myMsgs.length) {
+                box.innerHTML = `<div class="bot-msg">नमस्ते! अपना सवाल या पेमेंट स्क्रीनशॉट नीचे से भेजें। एडमिन का जवाब यहीं दिखेगा।</div>`;
+                return;
+            }
+            box.innerHTML = myMsgs.map(m => {
+                const uImg = (m.imageSrc && m.imageSrc.startsWith('data:image/'))
+                    ? `<img src="${escapeHtml(m.imageSrc)}" class="chat-attach-img" alt="User Photo" onclick="openFullscreenQRZoom('${escapeHtml(m.imageSrc)}', 'आपकी भेजी फ़ोटो')">`
+                    : '';
+                const aImg = (m.replyImage && m.replyImage.startsWith('data:image/'))
+                    ? `<img src="${escapeHtml(m.replyImage)}" class="chat-attach-img" alt="Admin Photo" onclick="openFullscreenQRZoom('${escapeHtml(m.replyImage)}', 'एडमिन द्वारा भेजी फ़ोटो')">`
+                    : '';
+                const repHtml = (m.reply || aImg)
+                    ? `<div class="bot-msg">👑 <b>Admin जवाब:</b> ${escapeHtml(m.reply || '')} <span style="font-size:0.65rem; opacity:0.75;">(${escapeHtml(m.replyTime || '')})</span>${aImg}</div>`
+                    : `<div style="font-size:0.72rem; color:#fde047; margin-bottom:6px;">⏳ एडमिन के जवाब की प्रतीक्षा...</div>`;
+                return `
+                    <div class="user-msg">${escapeHtml(m.message || '')} <span style="font-size:0.65rem; opacity:0.75;">(${escapeHtml(m.time || '')})</span>${uImg}</div>
+                    ${repHtml}
+                `;
+            }).join('');
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function openAmarHelpAIModal() {
+            const u = getCurrentSessionPhone();
+            if (u) markAllUserRepliesAsSeen(u);
+            renderAmarUserHelpHistory();
+            document.getElementById('amar-help-ai-modal').classList.remove('hidden');
+        }
         function closeAmarHelpAIModal() { document.getElementById('amar-help-ai-modal').classList.add('hidden'); }
 
         function sendAmarHelpToAdmin() {
             const msg = document.getElementById('amar-help-msg-input').value.trim();
-            if (!msg) return;
+            const imgData = pendingPhotoBuffers.amar_help || "";
+            if (!msg && !imgData) return;
             amarHelpMessages.unshift({
                 id: Date.now(),
                 amarCycleKey: getAmarCycleDateKey(),
-                user: activeUserPhone || "Guest",
-                message: msg.slice(0, 500),
+                user: getCurrentSessionPhone() || activeUserPhone || "Guest",
+                message: (msg || "📷 फ़ोटो भेजी गई").slice(0, 500),
+                imageSrc: imgData,
                 reply: "",
+                replyImage: "",
                 time: getIndiaNow().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
             });
             db.ref('amarHelpMessages').set(amarHelpMessages);
             document.getElementById('amar-help-msg-input').value = '';
-            closeAmarHelpAIModal();
-            setInlineFeedback("main-inline-feedback", "✅ आपका सहायता संदेश भेज दिया गया है।", "success");
+            clearChatPhotoBuffer('amar_help', 'amar-help-photo-input', 'amar-help-photo-preview');
+            renderAmarUserHelpHistory();
+            setInlineFeedback("main-inline-feedback", "✅ आपका सहायता संदेश व फ़ोटो भेज दिए गए हैं।", "success");
         }
 
         function openAmarGameChartModal() {
@@ -3454,18 +3624,38 @@
             renderAmarAdminWorkspace(mId);
         }
 
+        let amarAdminReplyPhotoMap = {};
+        function handleAmarAdminReplyPhoto(msgId, input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            compressQrImageFile(file, function(dataUrl) {
+                amarAdminReplyPhotoMap[msgId] = dataUrl;
+                const prev = document.getElementById(`amar-help-reply-prev-${msgId}`);
+                if (prev) {
+                    prev.src = dataUrl;
+                    prev.classList.remove('hidden');
+                }
+            });
+        }
+
         function sendAmarAdminHelpReply(msgId) {
             if (!isCurrentUserSuperAdmin()) return;
             const inp = document.getElementById(`amar-help-reply-inp-${msgId}`);
-            if (!inp) return;
-            const rep = inp.value.trim();
-            if (!rep) return;
+            const rep = inp ? inp.value.trim() : "";
+            const repImg = amarAdminReplyPhotoMap[msgId] || "";
+            if (!rep && !repImg) return;
             amarHelpMessages = (amarHelpMessages || []).map(item => {
                 if (String(item.id) === String(msgId)) {
-                    return { ...item, reply: rep.slice(0, 500), replyTime: getIndiaNow().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) };
+                    return {
+                        ...item,
+                        reply: (rep || "📷 फ़ोटो जवाब").slice(0, 500),
+                        replyImage: repImg || item.replyImage || "",
+                        replyTime: getIndiaNow().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
+                    };
                 }
                 return item;
             });
+            delete amarAdminReplyPhotoMap[msgId];
             db.ref('amarHelpMessages').set(amarHelpMessages);
             renderAmarAdminWorkspace(activeAmarAdminMarketId);
         }
@@ -3718,20 +3908,32 @@
             const dailyHelps = (amarHelpMessages || []).filter(item => !item.amarCycleKey || item.amarCycleKey === cycleKey);
             let helpRowsHtml = dailyHelps.length === 0
                 ? `<p style="font-size:0.8rem; color:#94a3b8;">आज सुबह 9:00 AM से अभी तक कोई सहायता संदेश नहीं आया है।</p>`
-                : dailyHelps.map(item => `
-                    <div class="req-card" style="margin-bottom:8px; padding:8px; text-align:left;">
-                        <div style="display:flex; justify-content:space-between; font-size:0.76rem; color:#ffd166;">
-                            <b>📱 यूज़र: ${escapeHtml(item.user)}</b>
-                            <span>${escapeHtml(item.time || '')}</span>
+                : dailyHelps.map(item => {
+                    const userPhotoHtml = (item.imageSrc && item.imageSrc.startsWith('data:image/'))
+                        ? `<img src="${escapeHtml(item.imageSrc)}" class="chat-attach-img" alt="User Photo" onclick="openFullscreenQRZoom('${escapeHtml(item.imageSrc)}', 'यूज़र (${escapeHtml(item.user)}) की फ़ोटो')">`
+                        : '';
+                    const adminReplyPhotoHtml = (item.replyImage && item.replyImage.startsWith('data:image/'))
+                        ? `<img src="${escapeHtml(item.replyImage)}" class="chat-attach-img" alt="Admin Reply Photo" onclick="openFullscreenQRZoom('${escapeHtml(item.replyImage)}', 'एडमिन की फ़ोटो')">`
+                        : '';
+                    return `
+                        <div class="req-card" style="margin-bottom:8px; padding:8px; text-align:left;">
+                            <div style="display:flex; justify-content:space-between; font-size:0.76rem; color:#ffd166;">
+                                <b>📱 यूज़र: ${escapeHtml(item.user)}</b>
+                                <span>${escapeHtml(item.time || '')}</span>
+                            </div>
+                            <div style="margin:5px 0; font-size:0.84rem; color:#fff;">${escapeHtml(item.message)}${userPhotoHtml}</div>
+                            ${(item.reply || adminReplyPhotoHtml) ? `<div style="background:#0d2818; border:1px solid #22c55e; border-radius:6px; padding:5px 7px; font-size:0.78rem; color:#a7f3d0; margin-bottom:5px;">✅ एडमिन जवाब: ${escapeHtml(item.reply || '')}${adminReplyPhotoHtml}</div>` : ''}
+                            <div style="margin:4px 0;">
+                                <label style="font-size:0.72rem; color:#7ef9ff; cursor:pointer;">📷 जवाब के साथ फ़ोटो चुनें: <input type="file" accept="image/*" onchange="handleAmarAdminReplyPhoto('${escapeHtml(item.id)}', this)" style="padding:3px; font-size:0.72rem; margin:2px 0;"></label>
+                                <img id="amar-help-reply-prev-${escapeHtml(item.id)}" src="" alt="Preview" class="hidden" style="max-height:80px; border-radius:6px; margin-top:4px;">
+                            </div>
+                            <div style="display:flex; gap:6px; margin-top:4px;">
+                                <input type="text" id="amar-help-reply-inp-${escapeHtml(item.id)}" placeholder="यूज़र को जवाब लिखें..." value="${escapeHtml(item.reply || '')}" style="margin:0; padding:6px; font-size:0.8rem;">
+                                <button type="button" class="btn" style="width:auto; margin:0; padding:6px 10px; font-size:0.78rem; background:#16a34a; color:#fff;" onclick="sendAmarAdminHelpReply('${escapeHtml(item.id)}')">भेजें</button>
+                            </div>
                         </div>
-                        <div style="margin:5px 0; font-size:0.84rem; color:#fff;">${escapeHtml(item.message)}</div>
-                        ${item.reply ? `<div style="background:#0d2818; border:1px solid #22c55e; border-radius:6px; padding:5px 7px; font-size:0.78rem; color:#a7f3d0; margin-bottom:5px;">✅ एडमिन जवाब: ${escapeHtml(item.reply)}</div>` : ''}
-                        <div style="display:flex; gap:6px; margin-top:4px;">
-                            <input type="text" id="amar-help-reply-inp-${escapeHtml(item.id)}" placeholder="यूज़र को जवाब लिखें..." value="${escapeHtml(item.reply || '')}" style="margin:0; padding:6px; font-size:0.8rem;">
-                            <button type="button" class="btn" style="width:auto; margin:0; padding:6px 10px; font-size:0.78rem; background:#16a34a; color:#fff;" onclick="sendAmarAdminHelpReply('${escapeHtml(item.id)}')">भेजें</button>
-                        </div>
-                    </div>
-                `).join('');
+                    `;
+                }).join('');
 
             ws.innerHTML = `
                 <div class="admin-input-group" style="border-style:solid; border-color:#f43f5e;">
@@ -5023,7 +5225,12 @@
             const chatMsgs = Array.isArray(liveAdminUserChats[ph]) ? liveAdminUserChats[ph] : [];
             const chatHtml = chatMsgs.length === 0
                 ? `<div style="font-size:0.75rem; color:#94a3b8;">अभी कोई चैट संदेश नहीं है।</div>`
-                : chatMsgs.map(m => `<div class="${m.sender === 'admin' ? 'live-chat-msg-adm' : 'live-chat-msg-usr'}"><b>${m.sender === 'admin' ? 'संचालक' : 'यूज़र'}:</b> ${escapeHtml(m.text)} <span style="font-size:0.65rem; opacity:0.7;">(${escapeHtml(m.time)})</span></div>`).join('');
+                : chatMsgs.map(m => {
+                    const imgTag = (m.imageSrc && m.imageSrc.startsWith('data:image/'))
+                        ? `<img src="${escapeHtml(m.imageSrc)}" class="chat-attach-img" alt="Chat Photo" onclick="openFullscreenQRZoom('${escapeHtml(m.imageSrc)}', '${m.sender === 'admin' ? 'संचालक' : 'यूज़र (' + escapeHtml(ph) + ')'} की फ़ोटो')">`
+                        : '';
+                    return `<div class="${m.sender === 'admin' ? 'live-chat-msg-adm' : 'live-chat-msg-usr'}"><b>${m.sender === 'admin' ? 'संचालक' : 'यूज़र'}:</b> ${escapeHtml(m.text)} <span style="font-size:0.65rem; opacity:0.7;">(${escapeHtml(m.time)})</span>${imgTag}</div>`;
+                }).join('');
 
             inspEl.innerHTML = `
                 <h4 style="color:#38bdf8; margin-bottom:6px;">🔍 यूज़र विवरण: ${escapeHtml(u.name || ph)} (${escapeHtml(ph)})</h4>
@@ -5042,6 +5249,11 @@
                 <div style="margin-top:10px; border-top:1px dashed #475569; padding-top:8px;">
                     <div style="font-size:0.8rem; color:#fde047; font-weight:bold;">💬 लाइव चैट / वॉइस संदेश:</div>
                     <div class="live-chat-box">${chatHtml}</div>
+                    <div class="photo-upload-box" style="margin:5px 0; padding:6px;">
+                        <label style="font-size:0.74rem; color:#7ef9ff; font-weight:bold;">📷 फ़ोटो अटैच करें (पेमेंट प्रूफ / स्क्रीनशॉट):</label>
+                        <input type="file" id="adm-users-chat-photo-input" accept="image/*" onchange="handleChatPhotoSelect(this, 'admin_users_chat', 'adm-users-chat-photo-prev')" style="padding:4px; font-size:0.74rem; margin:2px 0;">
+                        <img id="adm-users-chat-photo-prev" src="" alt="Preview" class="hidden" style="max-height:90px; border-radius:6px; margin-top:4px;">
+                    </div>
                     <div style="display:flex; gap:6px;">
                         <input type="text" id="adm-live-chat-input" placeholder="यूज़र को संदेश लिखें..." style="margin:0; font-size:0.82rem; padding:8px;">
                         <button type="button" class="btn" style="width:auto; margin:0; padding:8px 12px; font-size:0.82rem; background:#2563eb; color:#fff;" onclick="sendAdminReplyToSelectedUser('${escapeHtml(ph)}')">भेजें</button>
@@ -5086,9 +5298,12 @@
 
         function sendAdminReplyToSelectedUser(ph) {
             const inp = document.getElementById('adm-live-chat-input');
-            if (!inp || !inp.value.trim()) return;
-            sendLiveChatMessageToUser(ph, inp.value.trim(), "admin");
-            inp.value = '';
+            const txt = inp ? inp.value.trim() : "";
+            const imgData = pendingPhotoBuffers.admin_users_chat || "";
+            if (!txt && !imgData) return;
+            sendLiveChatMessageToUser(ph, txt, "admin", imgData);
+            if (inp) inp.value = '';
+            clearChatPhotoBuffer('admin_users_chat', 'adm-users-chat-photo-input', 'adm-users-chat-photo-prev');
             renderSelectedAdminUserInspector(ph);
         }
 
@@ -5371,8 +5586,62 @@
             `;
         }
 
+        function onDepositAmountInput(val) {
+            const warnEl = document.getElementById('dep-amount-low-warning');
+            if (!warnEl) return;
+            const trimmed = String(val || '').trim();
+            if (!trimmed) {
+                warnEl.classList.add('hidden');
+                return;
+            }
+            const num = Number(trimmed);
+            if (isNaN(num) || num < 99) {
+                warnEl.classList.remove('hidden');
+            } else {
+                warnEl.classList.add('hidden');
+            }
+        }
+
+        function onDepositUtrInput(val) {
+            const remEl = document.getElementById('dep-utr-amount-reminder');
+            if (!remEl) return;
+            const trimmed = String(val || '').trim();
+            if (trimmed.length > 0) {
+                remEl.classList.remove('hidden');
+            } else {
+                remEl.classList.add('hidden');
+            }
+        }
+
+        function handleDepositScreenshotUpload(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            compressQrImageFile(file, function(dataUrl) {
+                depositScreenshotBase64 = dataUrl;
+                const prev = document.getElementById('dep-screenshot-preview');
+                if (prev) {
+                    prev.src = dataUrl;
+                    prev.classList.remove('hidden');
+                }
+            });
+        }
+
         function openDeposit() {
             clearInlineFeedback("deposit-feedback");
+            depositScreenshotBase64 = "";
+            const amtInp = document.getElementById('dep-amount');
+            if (amtInp) amtInp.value = "";
+            const utrInp = document.getElementById('utr-input');
+            if (utrInp) utrInp.value = "";
+            const fileInp = document.getElementById('dep-screenshot-file');
+            if (fileInp) fileInp.value = "";
+            const prevImg = document.getElementById('dep-screenshot-preview');
+            if (prevImg) { prevImg.src = ""; prevImg.classList.add('hidden'); }
+            const lowWarn = document.getElementById('dep-amount-low-warning');
+            if (lowWarn) lowWarn.classList.add('hidden');
+            const utrRem = document.getElementById('dep-utr-amount-reminder');
+            if (utrRem) utrRem.classList.add('hidden');
+
             renderActiveQRInDepositModal();
             qrTimeRemaining = 300;
             clearInterval(qrTimerInterval);
@@ -5457,7 +5726,8 @@
             const utr = document.getElementById('utr-input').value.trim();
 
             if (isNaN(amt) || amt < 99) {
-                setInlineFeedback("deposit-feedback", "⚠️ न्यूनतम डिपॉजिट ₹99 है!", "error");
+                onDepositAmountInput(document.getElementById('dep-amount').value || "0");
+                setInlineFeedback("deposit-feedback", "⚠️ चेतावनी: न्यूनतम डिपॉजिट 99 पॉइंट है! कृपया कम से कम 99 दर्ज करें।", "error");
                 return;
             }
             if (!/^\d{12}$/.test(utr)) {
@@ -5470,13 +5740,22 @@
                 user: activeUserPhone,
                 amount: amt,
                 utr: utr,
+                screenshotSrc: depositScreenshotBase64 || "",
                 status: "pending",
                 time: getIndiaNow().toLocaleTimeString('en-IN')
             });
             db.ref('depositRequests').set(depositRequests);
+            document.getElementById('dep-amount').value = '';
             document.getElementById('utr-input').value = '';
+            document.getElementById('dep-utr-amount-reminder').classList.add('hidden');
+            depositScreenshotBase64 = "";
+            const fileInp = document.getElementById('dep-screenshot-file');
+            if (fileInp) fileInp.value = "";
+            const prevImg = document.getElementById('dep-screenshot-preview');
+            if (prevImg) { prevImg.src = ""; prevImg.classList.add('hidden'); }
+
             renderUserTransactionHistory();
-            setInlineFeedback("deposit-feedback", "✅ डिपॉजिट अनुरोध भेज दिया गया है! स्वीकृत होते ही राशि व ₹20 बोनस जुड़ जाएगा।", "success");
+            setInlineFeedback("deposit-feedback", "✅ डिपॉजिट अनुरोध व पेमेंट स्क्रीनशॉट भेज दिए गए हैं! स्वीकृत होते ही राशि व ₹20 बोनस जुड़ जाएगा।", "success");
         }
 
         function renderAdminDeposits() {
@@ -5486,19 +5765,30 @@
                 box.innerHTML = `<p style="color:#94a3b8;">कोई डिपॉजिट अनुरोध नहीं है।</p>`;
                 return;
             }
-            box.innerHTML = depositRequests.map((r, idx) => `
-                <div class="req-card">
-                    <b>यूज़र:</b> ${escapeHtml(r.user)} | <b>राशि:</b> ₹${escapeHtml(r.amount)}<br>
-                    <b>UTR:</b> ${escapeHtml(r.utr)} | <b>समय:</b> ${escapeHtml(r.time)}<br>
-                    <b>स्थिति:</b> <span class="badge badge-${escapeHtml(r.status)}">${escapeHtml(r.status)}</span>
-                    ${r.status === 'pending' ? `
-                        <div style="display:flex; gap:8px; margin-top:8px;">
-                            <button type="button" class="btn" style="margin:0; padding:7px; font-size:0.8rem; background:#16a34a; color:#fff;" onclick="approveDepositRequest(${idx})">✅ स्वीकृत करें</button>
-                            <button type="button" class="btn" style="margin:0; padding:7px; font-size:0.8rem; background:#dc2626; color:#fff;" onclick="rejectDepositRequest(${idx})">❌ अस्वीकृत</button>
-                        </div>
-                    ` : ''}
-                </div>
-            `).join('');
+            box.innerHTML = depositRequests.map((r, idx) => {
+                const ssHtml = (r.screenshotSrc && r.screenshotSrc.startsWith('data:image/'))
+                    ? `<div style="margin-top:8px;">
+                           <div style="font-size:0.75rem; color:#7ef9ff; font-weight:bold; margin-bottom:4px;">📸 पेमेंट स्क्रीनशॉट (ज़ूम करने के लिए क्लिक करें):</div>
+                           <div class="withdraw-qr-large-wrap" title="ज़ूम करने के लिए क्लिक करें" onclick="openFullscreenQRZoom('${escapeHtml(r.screenshotSrc)}', 'डिपॉजिट प्रूफ • यूज़र: ${escapeHtml(r.user)} • ₹${escapeHtml(r.amount)} • UTR: ${escapeHtml(r.utr)}')">
+                               <img src="${escapeHtml(r.screenshotSrc)}" class="withdraw-qr-large-img" alt="Deposit Screenshot">
+                           </div>
+                       </div>`
+                    : `<div style="font-size:0.74rem; color:#94a3b8; margin-top:4px;">(कोई स्क्रीनशॉट संलग्न नहीं)</div>`;
+                return `
+                    <div class="req-card">
+                        <b>यूज़र:</b> ${escapeHtml(r.user)} | <b>राशि:</b> ₹${escapeHtml(r.amount)}<br>
+                        <b>UTR:</b> ${escapeHtml(r.utr)} | <b>समय:</b> ${escapeHtml(r.time)}<br>
+                        <b>स्थिति:</b> <span class="badge badge-${escapeHtml(r.status)}">${escapeHtml(r.status)}</span>
+                        ${ssHtml}
+                        ${r.status === 'pending' ? `
+                            <div style="display:flex; gap:8px; margin-top:8px;">
+                                <button type="button" class="btn" style="margin:0; padding:7px; font-size:0.8rem; background:#16a34a; color:#fff;" onclick="approveDepositRequest(${idx})">✅ स्वीकृत करें</button>
+                                <button type="button" class="btn" style="margin:0; padding:7px; font-size:0.8rem; background:#dc2626; color:#fff;" onclick="rejectDepositRequest(${idx})">❌ अस्वीकृत</button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
         }
 
         function approveDepositRequest(idx) {
@@ -5707,26 +5997,60 @@
             box.innerHTML = all.length ? all.map(x => `<div style="padding:3px 0; border-bottom:1px dashed #333;">${escapeHtml(x)}</div>`).join('') : '<div style="color:#94a3b8;">कोई लेन-देन नहीं मिला।</div>';
         }
 
+        function renderUserHelpRequestsRepliesBox() {
+            const box = document.getElementById('user-help-requests-replies-box');
+            if (!box) return;
+            const u = getCurrentSessionPhone();
+            if (!u) { box.innerHTML = ''; return; }
+            const myReqs = (helpRequests || []).filter(r => r && String(r.user) === String(u)).slice(0, 5);
+            if (!myReqs.length) { box.innerHTML = ''; return; }
+            box.innerHTML = `
+                <div style="background:#141226; border:1px solid #f5b041; border-radius:8px; padding:8px; text-align:left; margin-bottom:6px;">
+                    <div style="font-size:0.78rem; color:#ffd166; font-weight:bold; margin-bottom:4px;">📩 आपकी सहायता रिक्वेस्ट व एडमिन के जवाब:</div>
+                    ${myReqs.map(r => {
+                        const uImg = (r.imageSrc && r.imageSrc.startsWith('data:image/'))
+                            ? `<img src="${escapeHtml(r.imageSrc)}" class="chat-attach-img" alt="User Request Photo" onclick="openFullscreenQRZoom('${escapeHtml(r.imageSrc)}', 'आपकी भेजी फ़ोटो')">`
+                            : '';
+                        const aImg = (r.adminReplyImage && r.adminReplyImage.startsWith('data:image/'))
+                            ? `<img src="${escapeHtml(r.adminReplyImage)}" class="chat-attach-img" alt="Admin Reply Photo" onclick="openFullscreenQRZoom('${escapeHtml(r.adminReplyImage)}', 'एडमिन द्वारा भेजी फ़ोटो')">`
+                            : '';
+                        return `
+                            <div style="border-bottom:1px dashed #334155; padding:5px 0; font-size:0.78rem;">
+                                <div style="color:#fff;"><b>आप:</b> ${escapeHtml(r.message)} <span style="font-size:0.65rem; color:#94a3b8;">(${escapeHtml(r.time || '')})</span>${uImg}</div>
+                                ${(r.adminReply || aImg) ? `<div style="background:#0d2818; border:1px solid #22c55e; border-radius:6px; padding:5px 7px; color:#a7f3d0; margin-top:4px;">👑 <b>Admin जवाब:</b> ${escapeHtml(r.adminReply || '')}${aImg}</div>` : `<div style="color:#fde047; font-size:0.7rem;">⏳ स्थिति: ${escapeHtml(r.status)}</div>`}
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
         function renderUserOnlineAdminChatBox() {
             const hist = document.getElementById('bot-chat-history');
             if (!hist) return;
             const u = getCurrentSessionPhone();
             const msgs = (u && Array.isArray(liveAdminUserChats[u])) ? liveAdminUserChats[u] : [];
             if (!msgs.length) {
-                hist.innerHTML = `<div class="bot-msg">नमस्कार! <b>Online Admin</b> से सीधे बात करने के लिए नीचे संदेश लिखें और <b>🟢 Online Admin</b> दबाएं।</div>`;
-                return;
+                hist.innerHTML = `<div class="bot-msg">नमस्कार! <b>Online Admin</b> से सीधे बात करने या फ़ोटो भेजने के लिए नीचे संदेश/फ़ोटो चुनें और <b>🟢 Online Admin</b> दबाएं।</div>`;
+            } else {
+                hist.innerHTML = msgs.map(m => {
+                    const imgTag = (m.imageSrc && m.imageSrc.startsWith('data:image/'))
+                        ? `<img src="${escapeHtml(m.imageSrc)}" class="chat-attach-img" alt="Chat Photo" onclick="openFullscreenQRZoom('${escapeHtml(m.imageSrc)}', '${m.sender === 'admin' ? 'Admin की फ़ोटो' : 'आपकी फ़ोटो'}')">`
+                        : '';
+                    if (m.sender === 'user') {
+                        return `<div class="user-msg">${escapeHtml(m.text)} <span style="font-size:0.65rem; opacity:0.75;">(${escapeHtml(m.time || '')})</span>${imgTag}</div>`;
+                    } else {
+                        return `<div class="bot-msg">👑 <b>Admin:</b> ${escapeHtml(m.text)} <span style="font-size:0.65rem; opacity:0.75;">(${escapeHtml(m.time || '')})</span>${imgTag}</div>`;
+                    }
+                }).join('');
+                hist.scrollTop = hist.scrollHeight;
             }
-            hist.innerHTML = msgs.map(m => {
-                if (m.sender === 'user') {
-                    return `<div class="user-msg">${escapeHtml(m.text)} <span style="font-size:0.65rem; opacity:0.75;">(${escapeHtml(m.time || '')})</span></div>`;
-                } else {
-                    return `<div class="bot-msg">👑 <b>Admin:</b> ${escapeHtml(m.text)} <span style="font-size:0.65rem; opacity:0.75;">(${escapeHtml(m.time || '')})</span></div>`;
-                }
-            }).join('');
-            hist.scrollTop = hist.scrollHeight;
+            renderUserHelpRequestsRepliesBox();
         }
 
         function openRates() {
+            const u = getCurrentSessionPhone();
+            if (u) markAllUserRepliesAsSeen(u);
             renderUserOnlineAdminChatBox();
             document.getElementById('rates-modal').classList.remove('hidden');
         }
@@ -5736,30 +6060,70 @@
         function sendOnlineAdminChatMessage() {
             const inp = document.getElementById('bot-user-input');
             const msg = inp ? inp.value.trim() : '';
-            if (!msg) return;
+            const imgData = pendingPhotoBuffers.user_help || "";
+            if (!msg && !imgData) return;
             const u = getCurrentSessionPhone();
             if (!u) return;
-            sendLiveChatMessageToUser(u, msg, "user");
-            inp.value = '';
+            sendLiveChatMessageToUser(u, msg, "user", imgData);
+            if (inp) inp.value = '';
+            clearChatPhotoBuffer('user_help', 'user-help-photo-input', 'user-help-photo-preview');
             renderUserOnlineAdminChatBox();
         }
 
         function sendRequestToAdmin() {
             const inp = document.getElementById('bot-user-input');
-            const msg = inp.value.trim() || "सहायता अनुरोध";
+            const imgData = pendingPhotoBuffers.user_help || "";
+            const msg = inp.value.trim() || (imgData ? "📷 फ़ोटो सहायता अनुरोध" : "सहायता अनुरोध");
             helpRequests.unshift({
                 id: Date.now(),
                 user: getCurrentSessionPhone() || activeUserPhone || "Guest",
                 type: "सहायता रिक्वेस्ट",
                 message: msg.slice(0, 500),
+                imageSrc: imgData,
+                adminReply: "",
+                adminReplyImage: "",
                 status: "pending",
                 time: getIndiaNow().toLocaleTimeString('en-IN')
             });
             db.ref('helpRequests').set(helpRequests);
             const hist = document.getElementById('bot-chat-history');
-            hist.innerHTML += `<div class="bot-msg">✅ आपकी सहायता रिक्वेस्ट एडमिन के हेल्प बॉक्स में भेज दी गई है!</div>`;
+            hist.innerHTML += `<div class="bot-msg">✅ आपकी सहायता रिक्वेस्ट व फ़ोटो एडमिन के हेल्प बॉक्स में भेज दी गई है!</div>`;
             hist.scrollTop = hist.scrollHeight;
             inp.value = '';
+            clearChatPhotoBuffer('user_help', 'user-help-photo-input', 'user-help-photo-preview');
+            renderUserHelpRequestsRepliesBox();
+        }
+
+        let adminReqReplyPhotoMap = {};
+        function handleAdminReqReplyPhoto(idx, input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            compressQrImageFile(file, function(dataUrl) {
+                adminReqReplyPhotoMap[idx] = dataUrl;
+                const prev = document.getElementById(`adm-req-reply-prev-${idx}`);
+                if (prev) {
+                    prev.src = dataUrl;
+                    prev.classList.remove('hidden');
+                }
+            });
+        }
+
+        function sendAdminDirectReplyToHelpReq(idx) {
+            if (!isAnyAdminUser()) return;
+            const r = helpRequests[idx];
+            if (!r) return;
+            const inp = document.getElementById(`adm-req-reply-inp-${idx}`);
+            const rep = inp ? inp.value.trim() : "";
+            const repImg = adminReqReplyPhotoMap[idx] || "";
+            if (!rep && !repImg) return;
+
+            r.adminReply = (rep || "📷 फ़ोटो जवाब").slice(0, 500);
+            if (repImg) r.adminReplyImage = repImg;
+            r.replyTime = getIndiaNow().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+            r.status = 'approved';
+            delete adminReqReplyPhotoMap[idx];
+            db.ref('helpRequests').set(helpRequests);
+            renderAdminHelpRequests();
         }
 
         function renderAdminHelpRequests() {
@@ -5774,11 +6138,27 @@
                 const passReveal = (isMasterAdminUser() && usersDB[uPhone])
                     ? `<div style="font-size:0.78rem; color:#fde047; margin-top:3px;">🔑 पासवर्ड: <b>${escapeHtml(getUserPlainPasswordForMainAdmin(uPhone))}</b></div>`
                     : '';
+                const userImgHtml = (r.imageSrc && r.imageSrc.startsWith('data:image/'))
+                    ? `<img src="${escapeHtml(r.imageSrc)}" class="chat-attach-img" alt="User Photo" onclick="openFullscreenQRZoom('${escapeHtml(r.imageSrc)}', 'यूज़र (${escapeHtml(uPhone)}) की फ़ोटो')">`
+                    : '';
+                const adminImgHtml = (r.adminReplyImage && r.adminReplyImage.startsWith('data:image/'))
+                    ? `<img src="${escapeHtml(r.adminReplyImage)}" class="chat-attach-img" alt="Admin Photo" onclick="openFullscreenQRZoom('${escapeHtml(r.adminReplyImage)}', 'एडमिन की फ़ोटो')">`
+                    : '';
                 return `
                     <div class="req-card" style="cursor:pointer;" onclick="openHelpUserLivePanel('${escapeHtml(uPhone)}')">
                         <b>${escapeHtml(r.type || 'सहायता')}</b> — <b>${escapeHtml(uPhone)}</b> <span style="float:right; font-size:0.72rem; color:#94a3b8;">${escapeHtml(r.time)}</span><br>
                         <span>${escapeHtml(r.message)}</span>
+                        ${userImgHtml}
                         ${passReveal}
+                        ${(r.adminReply || adminImgHtml) ? `<div style="background:#0d2818; border:1px solid #22c55e; border-radius:6px; padding:5px 7px; font-size:0.78rem; color:#a7f3d0; margin-top:5px;">✅ एडमिन जवाब: ${escapeHtml(r.adminReply || '')}${adminImgHtml}</div>` : ''}
+                        <div style="margin-top:6px; background:#181826; padding:6px; border-radius:6px;" onclick="event.stopPropagation()">
+                            <label style="font-size:0.72rem; color:#7ef9ff; cursor:pointer;">📷 जवाब के साथ फ़ोटो चुनें: <input type="file" accept="image/*" onchange="handleAdminReqReplyPhoto(${idx}, this)" style="padding:3px; font-size:0.72rem; margin:2px 0;"></label>
+                            <img id="adm-req-reply-prev-${idx}" src="" alt="Preview" class="hidden" style="max-height:80px; border-radius:6px; margin-top:4px;">
+                            <div style="display:flex; gap:6px; margin-top:4px;">
+                                <input type="text" id="adm-req-reply-inp-${idx}" placeholder="सीधा जवाब लिखें..." value="${escapeHtml(r.adminReply || '')}" style="margin:0; padding:6px; font-size:0.8rem;">
+                                <button type="button" class="btn" style="width:auto; margin:0; padding:6px 10px; font-size:0.78rem; background:#2563eb; color:#fff;" onclick="sendAdminDirectReplyToHelpReq(${idx})">जवाब भेजें</button>
+                            </div>
+                        </div>
                         <div style="margin-top:6px;">
                             <span class="badge badge-${escapeHtml(r.status)}">${escapeHtml(r.status)}</span>
                             ${r.status === 'pending' ? `<button type="button" style="background:#16a34a; color:#fff; border:none; border-radius:4px; padding:3px 8px; font-size:0.72rem; cursor:pointer; margin-left:8px;" onclick="event.stopPropagation(); markHelpRequestResolved(${idx})">✓ हल किया</button>` : ''}
@@ -5804,10 +6184,22 @@
             panel.classList.remove('hidden');
             const msgs = Array.isArray(liveAdminUserChats[uPhone]) ? liveAdminUserChats[uPhone] : [];
             const passTxt = isMasterAdminUser() ? ` | पासवर्ड: ${getUserPlainPasswordForMainAdmin(uPhone)}` : '';
+            const chatHtml = msgs.length
+                ? msgs.map(m => {
+                    const imgTag = (m.imageSrc && m.imageSrc.startsWith('data:image/'))
+                        ? `<img src="${escapeHtml(m.imageSrc)}" class="chat-attach-img" alt="Chat Photo" onclick="openFullscreenQRZoom('${escapeHtml(m.imageSrc)}', '${m.sender === 'admin' ? 'संचालक' : 'यूज़र'} की फ़ोटो')">`
+                        : '';
+                    return `<div class="${m.sender === 'admin' ? 'live-chat-msg-adm' : 'live-chat-msg-usr'}"><b>${m.sender === 'admin' ? 'संचालक' : 'यूज़र'}:</b> ${escapeHtml(m.text)}${imgTag}</div>`;
+                }).join('')
+                : '<div style="color:#94a3b8; font-size:0.76rem;">कोई संदेश नहीं।</div>';
+
             panel.innerHTML = `
-                <h5 style="color:#4ade80; margin-bottom:6px;">💬 यूज़र से संवाद: ${escapeHtml(uPhone)}${escapeHtml(passTxt)}</h5>
-                <div class="live-chat-box">
-                    ${msgs.length ? msgs.map(m => `<div class="${m.sender === 'admin' ? 'live-chat-msg-adm' : 'live-chat-msg-usr'}"><b>${m.sender === 'admin' ? 'संचालक' : 'यूज़र'}:</b> ${escapeHtml(m.text)}</div>`).join('') : '<div style="color:#94a3b8; font-size:0.76rem;">कोई संदेश नहीं।</div>'}
+                <h5 style="color:#4ade80; margin-bottom:6px;">💬 यूज़र से लाइव संवाद: ${escapeHtml(uPhone)}${escapeHtml(passTxt)}</h5>
+                <div class="live-chat-box">${chatHtml}</div>
+                <div class="photo-upload-box" style="margin:5px 0; padding:6px;">
+                    <label style="font-size:0.74rem; color:#7ef9ff; font-weight:bold;">📷 फ़ोटो अटैच करें:</label>
+                    <input type="file" id="help-live-photo-inp" accept="image/*" onchange="handleChatPhotoSelect(this, 'admin_help_chat', 'help-live-photo-prev')" style="padding:4px; font-size:0.74rem; margin:2px 0;">
+                    <img id="help-live-photo-prev" src="" alt="Preview" class="hidden" style="max-height:90px; border-radius:6px; margin-top:4px;">
                 </div>
                 <div style="display:flex; gap:6px;">
                     <input type="text" id="help-live-reply-inp" placeholder="जवाब लिखें..." style="margin:0; font-size:0.82rem; padding:8px;">
@@ -5818,9 +6210,12 @@
 
         function sendHelpPanelReply(uPhone) {
             const inp = document.getElementById('help-live-reply-inp');
-            if (!inp || !inp.value.trim()) return;
-            sendLiveChatMessageToUser(uPhone, inp.value.trim(), "admin");
-            inp.value = '';
+            const txt = inp ? inp.value.trim() : "";
+            const imgData = pendingPhotoBuffers.admin_help_chat || "";
+            if (!txt && !imgData) return;
+            sendLiveChatMessageToUser(uPhone, txt, "admin", imgData);
+            if (inp) inp.value = '';
+            clearChatPhotoBuffer('admin_help_chat', 'help-live-photo-inp', 'help-live-photo-prev');
             openHelpUserLivePanel(uPhone);
         }
 
@@ -6190,6 +6585,11 @@
             if (snap.exists()) {
                 helpRequests = Array.isArray(snap.val()) ? snap.val() : Object.values(snap.val());
                 updateAdminBadgesAndLiveUsers();
+                renderUserHelpRequestsRepliesBox();
+                const admReqSec = document.getElementById('adm-sec-req');
+                if (admReqSec && !admReqSec.classList.contains('hidden')) {
+                    renderAdminHelpRequests();
+                }
             }
         });
 
@@ -6265,6 +6665,11 @@
             if (snap.exists()) {
                 amarHelpMessages = Array.isArray(snap.val()) ? snap.val() : Object.values(snap.val());
                 renderAmarAdminHelpInbox();
+                updateAdminBadgesAndLiveUsers();
+                const amarHelpModal = document.getElementById('amar-help-ai-modal');
+                if (amarHelpModal && !amarHelpModal.classList.contains('hidden')) {
+                    renderAmarUserHelpHistory();
+                }
             }
         });
 
