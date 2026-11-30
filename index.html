@@ -1564,7 +1564,7 @@
 
         const MASTER_ADMIN_ID = "05032019";
         const SUB_ADMIN_ID = "9130047135";
-        const MORNING_CLOSED_MSG = "बंद • रात 11:30 के बाद बंद, सुबह 9:00 बजे चालू होगा";
+        const MORNING_CLOSED_MSG = "बंद • रात 11:45 के बाद बंद, सुबह 8:45 बजे चालू होगा";
 
         let firebaseServerOffsetMs = 0;
         let isFirebaseSlotsSynced = false;
@@ -2193,7 +2193,7 @@
             let currentMins = now.getHours() * 60 + now.getMinutes();
             let t = typeOverride || currentType;
             let closeEndMins = (t === 'shubh') ? timeStrToMins("11:45 PM") : timeStrToMins("11:30 PM");
-            let openStartMins = timeStrToMins("09:00 AM");
+            let openStartMins = timeStrToMins("08:45 AM");
             return (currentMins < openStartMins || currentMins > closeEndMins);
         }
 
@@ -2271,7 +2271,7 @@
             if (liveDisp) liveDisp.innerText = textVal;
             if (topLiveAdm) topLiveAdm.innerText = textVal;
             if (liveStrip) {
-                if (getCurrentSessionPhone()) liveStrip.classList.remove('hidden');
+                if (getCurrentSessionPhone() && isAnyAdminUser()) liveStrip.classList.remove('hidden');
                 else liveStrip.classList.add('hidden');
             }
         }
@@ -4207,8 +4207,9 @@
             const now = getIndiaNow();
             const cycleSecs = currentType === 'shubh' ? 900 : 1800;
             const totalSecsToday = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
-            const remSecs = cycleSecs - (totalSecsToday % cycleSecs);
-            if (!isLotteryClosedNow() && remSecs <= 60) {
+            const isPreOpenWindow = (totalSecsToday >= (8 * 3600 + 45 * 60) && totalSecsToday < (9 * 3600));
+            const remSecs = isPreOpenWindow ? ((9 * 3600) - totalSecsToday) : (cycleSecs - (totalSecsToday % cycleSecs));
+            if (!isLotteryClosedNow() && !isPreOpenWindow && remSecs <= 60) {
                 setInlineFeedback("board-feedback", "🔒 समय समाप्त होने में 1 मिनट से कम बचा है — इस स्लॉट की बुकिंग लॉक हो चुकी है!", "error");
                 return true;
             }
@@ -4560,7 +4561,12 @@
             const now = getIndiaNow();
             const cycleSecs = currentType === 'shubh' ? 900 : 1800;
             const totalSecsToday = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
-            const remSecs = cycleSecs - (totalSecsToday % cycleSecs);
+            const preOpenStartSecs = 8 * 3600 + 45 * 60;
+            const firstOpenSecs = 9 * 3600;
+            const isPreOpenWindow = (totalSecsToday >= preOpenStartSecs && totalSecsToday < firstOpenSecs);
+            const remSecs = isPreOpenWindow
+                ? (firstOpenSecs - totalSecsToday)
+                : (cycleSecs - (totalSecsToday % cycleSecs));
             const mins = Math.floor(remSecs / 60);
             const secs = remSecs % 60;
             const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
@@ -4571,7 +4577,7 @@
             const timerBox = document.getElementById('main-timer-box');
 
             const closedNow = isLotteryClosedNow();
-            const isLast60Sec = !closedNow && remSecs <= 60;
+            const isLast60Sec = !closedNow && !isPreOpenWindow && remSecs <= 60;
 
             if (cdEl) {
                 cdEl.innerText = closedNow ? "CLOSED" : formatted;
@@ -4592,7 +4598,9 @@
             if (hintEl) {
                 hintEl.innerText = closedNow
                     ? MORNING_CLOSED_MSG
-                    : `सक्रिय स्लॉट: ${activeInfo.slot.start} - ${activeInfo.slot.end} ${isLast60Sec ? "(अंतिम 1 मिनट — बुकिंग लॉक)" : "(बुकिंग चालू)"}`;
+                    : (isPreOpenWindow
+                        ? `सक्रिय स्लॉट: ${activeInfo.slot.start} - ${activeInfo.slot.end} (सुबह 8:45 से पहले ओपन की बुकिंग चालू)`
+                        : `सक्रिय स्लॉट: ${activeInfo.slot.start} - ${activeInfo.slot.end} ${isLast60Sec ? "(अंतिम 1 मिनट — बुकिंग लॉक)" : "(बुकिंग चालू)"}`);
             }
 
             const brainClockEl = document.getElementById('brain-live-clock-pill');
